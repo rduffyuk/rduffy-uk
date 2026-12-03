@@ -826,7 +826,7 @@ Everything from Episode 2 is infrastructure for Episode 3.
 
 *Previous Episode*: [The Validation Chronicles](/posts/season-2-episode-1-validation-chronicles)
 *Next Episode*: [TBD - Enterprise Integration Begins]
-*Complete Series*: [Season 2 Overview](/tags/season-2/)
+*Complete Series*: [Season 2 Overview](/writing/#season-2)
 
 ---
 
