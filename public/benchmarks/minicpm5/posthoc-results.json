@@ -1,0 +1,38 @@
+{
+  "kind": "posthoc coverage diagnostic; not frozen acceptance",
+  "reason": "Source review of r3 Qwen found CSV UTF-8 decoding outside an exception handler; the written contract requires undecodable content to become invalid_source. Applied equally to all completed pipeline artifacts, without repair or new model calls.",
+  "reference": {
+    "name": "test_review_invalid_utf8_csv",
+    "pass": true
+  },
+  "results": {
+    "r1-pipeline-minicpm": {
+      "name": "test_review_invalid_utf8_csv",
+      "pass": false,
+      "error": "NotImplementedError: implement normalization"
+    },
+    "r1-pipeline-qwen": {
+      "name": "test_review_invalid_utf8_csv",
+      "pass": true
+    },
+    "r2-pipeline-minicpm": {
+      "name": "test_review_invalid_utf8_csv",
+      "pass": false,
+      "error": "NotImplementedError: implement normalization"
+    },
+    "r2-pipeline-qwen": {
+      "name": "test_review_invalid_utf8_csv",
+      "pass": true
+    },
+    "r3-pipeline-minicpm": {
+      "name": "test_review_invalid_utf8_csv",
+      "pass": false,
+      "error": "NotImplementedError: implement normalization"
+    },
+    "r3-pipeline-qwen": {
+      "name": "test_review_invalid_utf8_csv",
+      "pass": false,
+      "error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+    }
+  }
+}

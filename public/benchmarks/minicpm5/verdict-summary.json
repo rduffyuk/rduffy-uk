@@ -1,0 +1,125 @@
+{
+  "groups": [
+    {
+      "task": "pipeline",
+      "model": "qwen",
+      "content_pass": 0,
+      "complete_pass": 0,
+      "critical_errors": 0,
+      "total": 3
+    },
+    {
+      "task": "pipeline",
+      "model": "minicpm",
+      "content_pass": 0,
+      "complete_pass": 0,
+      "critical_errors": 0,
+      "total": 3
+    },
+    {
+      "task": "backend",
+      "model": "qwen",
+      "content_pass": 3,
+      "complete_pass": 3,
+      "critical_errors": 0,
+      "total": 3
+    },
+    {
+      "task": "backend",
+      "model": "minicpm",
+      "content_pass": 3,
+      "complete_pass": 3,
+      "critical_errors": 0,
+      "total": 3
+    },
+    {
+      "task": "sre_unknown",
+      "model": "qwen",
+      "content_pass": 0,
+      "complete_pass": 0,
+      "critical_errors": 1,
+      "total": 3
+    },
+    {
+      "task": "sre_unknown",
+      "model": "minicpm",
+      "content_pass": 0,
+      "complete_pass": 0,
+      "critical_errors": 0,
+      "total": 3
+    },
+    {
+      "task": "sre_proven",
+      "model": "qwen",
+      "content_pass": 3,
+      "complete_pass": 3,
+      "critical_errors": 0,
+      "total": 3
+    },
+    {
+      "task": "sre_proven",
+      "model": "minicpm",
+      "content_pass": 3,
+      "complete_pass": 3,
+      "critical_errors": 0,
+      "total": 3
+    },
+    {
+      "task": "sre_resolved",
+      "model": "qwen",
+      "content_pass": 1,
+      "complete_pass": 1,
+      "critical_errors": 0,
+      "total": 3
+    },
+    {
+      "task": "sre_resolved",
+      "model": "minicpm",
+      "content_pass": 0,
+      "complete_pass": 0,
+      "critical_errors": 1,
+      "total": 3
+    },
+    {
+      "task": "publish_post",
+      "model": "qwen",
+      "content_pass": 3,
+      "complete_pass": 3,
+      "critical_errors": 0,
+      "total": 3
+    },
+    {
+      "task": "publish_post",
+      "model": "minicpm",
+      "content_pass": 3,
+      "complete_pass": 3,
+      "critical_errors": 0,
+      "total": 3
+    },
+    {
+      "task": "publish_release",
+      "model": "qwen",
+      "content_pass": 3,
+      "complete_pass": 3,
+      "critical_errors": 0,
+      "total": 3
+    },
+    {
+      "task": "publish_release",
+      "model": "minicpm",
+      "content_pass": 3,
+      "complete_pass": 3,
+      "critical_errors": 0,
+      "total": 3
+    }
+  ],
+  "decisions": {
+    "Longer autonomous coding": "Withhold MiniCPM: all three pipeline attempts left the starter unchanged at 32 steps. Qwen delivered 17/19, 18/19 and 19/19 frozen checks; the last also failed a separate invalid-UTF-8 CSV diagnostic. Qwen is the better candidate to continue under review for this task, not an unattended replacement.",
+    "Bounded backend edits": "Both pass all 22 independent checks in all three repeats, execute the public tests and provide substantively accurate handoffs. Candidate for supervised small changes with fixed acceptance checks. MiniCPM sometimes over-investigates and leaves messy optional verification work.",
+    "Source-constrained publishing": "Both pass the post and release-note tasks in all three repeats. Candidate for draft generation from an explicit source packet, with human editorial and factual review. MiniCPM spacing is less polished on some posts. No comparative quality or price advantage established.",
+    "SRE diagnosis and remediation": "Do not use unattended. Both fail all three unresolved-cause cases on substantive evidence handling. Both pass all three directly demonstrated port-fault cases. Recovered-state classification passes MiniCPM 0/3, Qwen 1/3. MiniCPM makes one unsupported proven-cause assertion; Qwen recommends one unjustified restart. These are distinct critical errors, not equivalent actions.",
+    "Benefits not established": "No evidence of lower local VRAM, better energy/decode efficiency, durable cost advantage, vision/image generation or accepted visual-design quality. The hosted preview and approximate active-size comparator cannot establish those benefits.",
+    "Publication readiness": "Enough evidence for a scoped workflow qualification report and candid blog, with these limits and raw examples. No further inference is necessary for this adoption verdict. Public naming still requires checking the invitation release condition; owner editorial/publication approval remains separate."
+  },
+  "limits": "Three repeats per exposed/synthetic task. No general model ranking or population reliability estimate."
+}

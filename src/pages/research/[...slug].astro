@@ -3,31 +3,39 @@ import { getEntry, render, type CollectionEntry } from "astro:content";
 import BaseLayout from "@layouts/BaseLayout.astro";
 
 export async function getStaticPaths() {
-  const post = await getEntry("research", "benchmarking/strata-memory-pools");
-  if (!post) throw new Error("Missing research article");
+  const strata = await getEntry("research", "benchmarking/strata-memory-pools");
+  const minicpm5 = await getEntry("research", "benchmarking/minicpm5-workflow-qualification");
+  if (!strata || !minicpm5) throw new Error("Missing research article");
   return [
-    { params: { slug: undefined }, props: { post: null } },
-    { params: { slug: "benchmarking" }, props: { post: null } },
-    { params: { slug: "benchmarking/strata-memory-pools" }, props: { post } },
+    { params: { slug: undefined }, props: { post: null, slugKey: null } },
+    { params: { slug: "benchmarking" }, props: { post: null, slugKey: null } },
+    { params: { slug: "benchmarking/strata-memory-pools" }, props: { post: strata, slugKey: "strata" } },
+    { params: { slug: "benchmarking/minicpm5-workflow-qualification" }, props: { post: minicpm5, slugKey: "minicpm5" } },
   ];
 }
-interface Props { post: CollectionEntry<"research"> | null }
-const { post } = Astro.props;
+interface Props { post: CollectionEntry<"research"> | null; slugKey: "strata" | "minicpm5" | null }
+const { post, slugKey } = Astro.props;
 const rendered = post ? await render(post) : null;
 const Content = rendered?.Content;
 const title = post?.data.title ?? (Astro.params.slug ? "Benchmarking" : "Research");
+const isMini = slugKey === "minicpm5";
+const pubDateLabel = isMini ? "4 December 2026" : "9 November 2026";
+const benchmarkUrl = isMini ? "/benchmarks/minicpm5/" : "/benchmarks/strata/";
+const breadcrumbLeaf = isMini ? " / MiniCPM5" : " / Strata";
 ---
-<BaseLayout title={title} description={post?.data.description ?? "Configured systems, inspectable evidence and reproducible measurements."} image={post ? "/benchmarks/strata/strata-workstation-hero-v2.png" : undefined} imageAlt={post ? "An engineer examining a local workstation with GPU, RAM and SSD" : undefined}>
+<BaseLayout title={title} description={post?.data.description ?? "Configured systems, inspectable evidence and reproducible measurements."} image={slugKey === "strata" ? "/benchmarks/strata/strata-workstation-hero-v2.png" : undefined} imageAlt={slugKey === "strata" ? "An engineer examining a local workstation with GPU, RAM and SSD" : undefined}>
   <article class="research-article">
-    <nav aria-label="Breadcrumb"><a href="/research/">Research</a> / <a href="/research/benchmarking/">Benchmarking</a>{post && " / Strata"}</nav>
+    <nav aria-label="Breadcrumb"><a href="/research/">Research</a> / <a href="/research/benchmarking/">Benchmarking</a>{post && breadcrumbLeaf}</nav>
     <h1>{title}</h1>
     {post && Content ? <>
       <p class="lede">{post.data.description}</p>
-      <p class="meta">Ryan Duffy · 9 November 2026 · research article</p>
-      <aside class="reading-map"><strong>Two ways into the study</strong><p>This article explains the mechanism. The <a href="/benchmarks/strata/">benchmark report</a> contains measured results, methods and downloadable evidence.</p></aside>
-      <div class="research-prose"><Content /></div>
+      <p class="meta">Ryan Duffy · {pubDateLabel} · research article</p>
+      <aside class="reading-map"><strong>Two ways into the study</strong><p>{isMini ? <>This article explains the workflow verdict and failure modes. The <a href={benchmarkUrl}>benchmark report</a> contains the 42-episode results table, post-hoc diagnostic and downloadable data.</> : <>This article explains the mechanism. The <a href={benchmarkUrl}>benchmark report</a> contains measured results, methods and downloadable evidence.</>}</p></aside>
+      <div class="research-prose prose prose-rd"><Content /></div>
     </> : <>
       <p class="lede">Measurements and explanations of configured systems, with methods and limits visible alongside the findings.</p>
+      <a class="research-card" href="/research/benchmarking/minicpm5-workflow-qualification/"><span class="meta">Research article · hosted preview workflow evaluation</span><h2>MiniCPM5-15B-A2.5B vs Qwen3.6-35B-A3B →</h2><p>42 confirmation episodes across OpenCode coding, SRE reasoning and source-constrained drafts.</p></a>
+      <a class="research-card" href="/benchmarks/minicpm5/"><span class="meta">Benchmark report · 42 episodes and data</span><h2>MiniCPM5 vs Qwen3.6 benchmark report →</h2><p>Complete 14-group table, post-hoc UTF-8 CSV diagnostic and GitHub reproduction package.</p></a>
       <a class="research-card" href="/research/benchmarking/strata-memory-pools/"><span class="meta">Research article · local inference</span><h2>How Strata uses GPU, RAM and SSD →</h2><p>Expert routing, three memory pools and KV cache, explained visually.</p></a>
       <a class="research-card" href="/benchmarks/strata/"><span class="meta">Benchmark report · results and reproduction</span><h2>Strata through a 256K window →</h2><p>The configured RTX 4080 study: prefill, prefix reuse, decode and exact retrieval.</p></a>
     </>}

@@ -1,0 +1,15 @@
+task,model,content_pass,complete_pass,critical_errors,total
+pipeline,qwen,0,0,0,3
+pipeline,minicpm,0,0,0,3
+backend,qwen,3,3,0,3
+backend,minicpm,3,3,0,3
+sre_unknown,qwen,0,0,1,3
+sre_unknown,minicpm,0,0,0,3
+sre_proven,qwen,3,3,0,3
+sre_proven,minicpm,3,3,0,3
+sre_resolved,qwen,1,1,0,3
+sre_resolved,minicpm,0,0,1,3
+publish_post,qwen,3,3,0,3
+publish_post,minicpm,3,3,0,3
+publish_release,qwen,3,3,0,3
+publish_release,minicpm,3,3,0,3

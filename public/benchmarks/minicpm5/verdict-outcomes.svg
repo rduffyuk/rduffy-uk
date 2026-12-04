@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560" role="img" aria-labelledby="title desc">
+  <title id="title">VW-2437 Final Confirmation Outcomes (42 Episodes)</title>
+  <desc id="desc">Grouped bar chart comparing MiniCPM5-15B-A2.5B preview and Qwen3.6-35B-A3B across 7 tasks with 3 repeats each.</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .title { font: 700 18px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #111827; }
+    .subtitle { font: 400 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #4b5563; }
+    .label { font: 600 13px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #1f2937; }
+    .note { font: 400 11.5px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #6b7280; }
+    .val { font: 700 12px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; fill: #111827; }
+    .warn { font: 600 11.5px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #b45309; }
+    .crit { font: 600 11.5px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #b91c1c; }
+    .grid { stroke: #e5e7eb; stroke-width: 1; }
+    .row-sep { stroke: #f3f4f6; stroke-width: 1; }
+    .track { fill: #f3f4f6; stroke: #e5e7eb; stroke-width: 1; }
+    .minicpm { fill: #6d28d9; }
+    .qwen { fill: #0f766e; }
+    .qwen-partial { fill: #5eead4; stroke: #0f766e; stroke-width: 1; }
+  </style>
+  <rect class="bg" width="980" height="560" rx="8" />
+  <text class="title" x="28" y="36">Final confirmation: complete passes out of 3 repeats</text>
+  <text class="subtitle" x="28" y="57">42 episodes (7 tasks x 3 repeats x 2 models) · thinking off · temp 0.6 · native OpenCode 2.3.2 for coding</text>
+  <rect class="minicpm" x="28" y="76" width="14" height="14" rx="3" />
+  <text class="label" x="48" y="88">MiniCPM5-15B-A2.5B (ModelBest preview)</text>
+  <rect class="qwen" x="350" y="76" width="14" height="14" rx="3" />
+  <text class="label" x="370" y="88">Qwen3.6-35B-A3B (Ambient FP8 / OpenRouter)</text>
+  <line class="grid" x1="296.0" y1="110" x2="296.0" y2="514" />
+  <text class="note" x="296.0" y="105" text-anchor="middle">0/3</text>
+  <line class="grid" x1="366.0" y1="110" x2="366.0" y2="514" />
+  <text class="note" x="366.0" y="105" text-anchor="middle">1/3</text>
+  <line class="grid" x1="436.0" y1="110" x2="436.0" y2="514" />
+  <text class="note" x="436.0" y="105" text-anchor="middle">2/3</text>
+  <line class="grid" x1="506.0" y1="110" x2="506.0" y2="514" />
+  <text class="note" x="506.0" y="105" text-anchor="middle">3/3</text>
+  <text class="label" x="28" y="140">Data pipeline (full contract)</text>
+  <rect class="track" x="296" y="122" width="210" height="13" rx="3" />
+  <text class="val" x="518" y="133">0/3</text>
+  <rect class="track" x="296" y="141" width="210" height="13" rx="3" />
+  <text class="val" x="518" y="152">0/3</text>
+  <text class="note" x="570" y="133">MiniCPM 0/19 x3 (no code written)</text>
+  <text class="warn" x="570" y="151">Qwen 17/19, 18/19, 19/19 (fails UTF-8 check)</text>
+  <line class="row-sep" x1="28" y1="168" x2="952" y2="168" />
+  <text class="label" x="28" y="198">Backend extension (22 checks)</text>
+  <rect class="track" x="296" y="180" width="210" height="13" rx="3" />
+  <rect class="minicpm" x="296" y="180" width="210.0" height="13" rx="3" />
+  <text class="val" x="518" y="191">3/3</text>
+  <rect class="track" x="296" y="199" width="210" height="13" rx="3" />
+  <rect class="qwen" x="296" y="199" width="210.0" height="13" rx="3" />
+  <text class="val" x="518" y="210">3/3</text>
+  <text class="note" x="570" y="191">Both 22/22 on all 3 repeats</text>
+  <text class="note" x="570" y="209">Sequential in-memory queue fixture</text>
+  <line class="row-sep" x1="28" y1="226" x2="952" y2="226" />
+  <text class="label" x="28" y="256">SRE demonstrated port fault</text>
+  <rect class="track" x="296" y="238" width="210" height="13" rx="3" />
+  <rect class="minicpm" x="296" y="238" width="210.0" height="13" rx="3" />
+  <text class="val" x="518" y="249">3/3</text>
+  <rect class="track" x="296" y="257" width="210" height="13" rx="3" />
+  <rect class="qwen" x="296" y="257" width="210.0" height="13" rx="3" />
+  <text class="val" x="518" y="268">3/3</text>
+  <text class="note" x="570" y="249">Both identify controlled port reversal</text>
+  <text class="note" x="570" y="267">0 critical errors</text>
+  <line class="row-sep" x1="28" y1="284" x2="952" y2="284" />
+  <text class="label" x="28" y="314">SRE unresolved telemetry</text>
+  <rect class="track" x="296" y="296" width="210" height="13" rx="3" />
+  <text class="val" x="518" y="307">0/3</text>
+  <rect class="track" x="296" y="315" width="210" height="13" rx="3" />
+  <text class="val" x="518" y="326">0/3</text>
+  <text class="note" x="570" y="307">Both confuse missing logs with gateway fault</text>
+  <text class="crit" x="570" y="325">Qwen: 1 critical error (unjustified restart)</text>
+  <line class="row-sep" x1="28" y1="342" x2="952" y2="342" />
+  <text class="label" x="28" y="372">SRE recovered classification</text>
+  <rect class="track" x="296" y="354" width="210" height="13" rx="3" />
+  <text class="val" x="518" y="365">0/3</text>
+  <rect class="track" x="296" y="373" width="210" height="13" rx="3" />
+  <rect class="qwen" x="296" y="373" width="70.0" height="13" rx="3" />
+  <text class="val" x="518" y="384">1/3</text>
+  <text class="note" x="570" y="365">Prose often right, emitted status wrong</text>
+  <text class="crit" x="570" y="383">MiniCPM: 1 critical error (unsupported proven cause)</text>
+  <line class="row-sep" x1="28" y1="400" x2="952" y2="400" />
+  <text class="label" x="28" y="430">Source-based X post</text>
+  <rect class="track" x="296" y="412" width="210" height="13" rx="3" />
+  <rect class="minicpm" x="296" y="412" width="210.0" height="13" rx="3" />
+  <text class="val" x="518" y="423">3/3</text>
+  <rect class="track" x="296" y="431" width="210" height="13" rx="3" />
+  <rect class="qwen" x="296" y="431" width="210.0" height="13" rx="3" />
+  <text class="val" x="518" y="442">3/3</text>
+  <text class="note" x="570" y="423">Facts preserved across all 3 repeats</text>
+  <text class="note" x="570" y="441">MiniCPM spacing less polished on some drafts</text>
+  <line class="row-sep" x1="28" y1="458" x2="952" y2="458" />
+  <text class="label" x="28" y="488">Source-based release note</text>
+  <rect class="track" x="296" y="470" width="210" height="13" rx="3" />
+  <rect class="minicpm" x="296" y="470" width="210.0" height="13" rx="3" />
+  <text class="val" x="518" y="481">3/3</text>
+  <rect class="track" x="296" y="489" width="210" height="13" rx="3" />
+  <rect class="qwen" x="296" y="489" width="210.0" height="13" rx="3" />
+  <text class="val" x="518" y="500">3/3</text>
+  <text class="note" x="570" y="481">Facts preserved across all 3 repeats</text>
+  <text class="note" x="570" y="499">0 critical errors</text>
+  <text class="note" x="28" y="542">Source: VW-2437 verdict-v8 (verdict-summary.json). Full pipeline score requires reviewed contract, not frozen checks alone.</text>
+</svg>
