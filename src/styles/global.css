@@ -300,6 +300,16 @@
 
 .prose.prose-rd strong { color: var(--color-text); font-weight: 600; }
 .prose.prose-rd a { color: var(--color-accent); text-underline-offset: 3px; }
+.prose.prose-rd a.tok-ticket {
+  color: #4338ca;
+  background: rgba(67, 56, 202, 0.08);
+  border: 1px solid rgba(67, 56, 202, 0.24);
+  padding: 0.08em 0.45em;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 550;
+}
+.prose.prose-rd a.tok-ticket:hover { background: rgba(67, 56, 202, 0.16); }
 .prose.prose-rd blockquote {
   border-left: 3px solid var(--color-rule);
   color: var(--color-text-muted);
@@ -307,12 +317,81 @@
   margin-block: 1.3em;
   padding: 0.2em 0 0.2em 1em;
 }
-.prose.prose-rd code {
+.prose.prose-rd :not(pre) > code {
   font-family: var(--font-mono);
   font-size: 0.875em;
-  background: var(--color-chip);
+  background: rgba(37, 99, 235, 0.08);
+  color: #1e40af;
+  border: 1px solid rgba(37, 99, 235, 0.22);
   border-radius: 4px;
-  padding: 0.1em 0.4em;
+  padding: 0.08em 0.4em;
+}
+.prose.prose-rd :not(pre) > code.tok-commit {
+  background: rgba(217, 119, 6, 0.11);
+  color: #9a3412;
+  border-color: rgba(217, 119, 6, 0.30);
+}
+.prose.prose-rd :not(pre) > code.tok-path {
+  background: rgba(13, 148, 136, 0.10);
+  color: #115e59;
+  border-color: rgba(13, 148, 136, 0.28);
+}
+.prose.prose-rd :not(pre) > code.tok-env {
+  background: rgba(124, 58, 237, 0.10);
+  color: #5b21b6;
+  border-color: rgba(124, 58, 237, 0.28);
+}
+:root[data-theme="dark"] .prose.prose-rd a.tok-ticket {
+  color: #b4befe;
+  background: rgba(180, 190, 254, 0.12);
+  border-color: rgba(180, 190, 254, 0.28);
+}
+:root[data-theme="dark"] .prose.prose-rd :not(pre) > code {
+  background: rgba(96, 165, 250, 0.13);
+  color: #93c5fd;
+  border-color: rgba(96, 165, 250, 0.28);
+}
+:root[data-theme="dark"] .prose.prose-rd :not(pre) > code.tok-commit {
+  background: rgba(251, 191, 36, 0.13);
+  color: #fcd34d;
+  border-color: rgba(251, 191, 36, 0.32);
+}
+:root[data-theme="dark"] .prose.prose-rd :not(pre) > code.tok-path {
+  background: rgba(45, 212, 191, 0.12);
+  color: #5eead4;
+  border-color: rgba(45, 212, 191, 0.30);
+}
+:root[data-theme="dark"] .prose.prose-rd :not(pre) > code.tok-env {
+  background: rgba(192, 132, 252, 0.13);
+  color: #d8b4fe;
+  border-color: rgba(192, 132, 252, 0.30);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .prose.prose-rd a.tok-ticket {
+    color: #b4befe;
+    background: rgba(180, 190, 254, 0.12);
+    border-color: rgba(180, 190, 254, 0.28);
+  }
+  :root:not([data-theme="light"]) .prose.prose-rd :not(pre) > code {
+    background: rgba(96, 165, 250, 0.13);
+    color: #93c5fd;
+    border-color: rgba(96, 165, 250, 0.28);
+  }
+  :root:not([data-theme="light"]) .prose.prose-rd :not(pre) > code.tok-commit {
+    background: rgba(251, 191, 36, 0.13);
+    color: #fcd34d;
+    border-color: rgba(251, 191, 36, 0.32);
+  }
+  :root:not([data-theme="light"]) .prose.prose-rd :not(pre) > code.tok-path {
+    background: rgba(45, 212, 191, 0.12);
+    color: #5eead4;
+    border-color: rgba(45, 212, 191, 0.30);
+  }
+  :root:not([data-theme="light"]) .prose.prose-rd :not(pre) > code.tok-env {
+    background: rgba(192, 132, 252, 0.13);
+    color: #d8b4fe;
+    border-color: rgba(192, 132, 252, 0.30);
+  }
 }
 .prose.prose-rd pre {
   border: 1px solid var(--color-border);
