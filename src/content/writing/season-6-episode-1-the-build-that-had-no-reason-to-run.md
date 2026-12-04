@@ -138,4 +138,4 @@ details[data-glossary] .term[hidden]{display:none}
 @media(max-width:600px){.s6e01-flow .flow-track{grid-template-columns:1fr;gap:1px}.s6e01-flow .flow-arrow{width:46px;max-height:22px;transform:rotate(90deg);margin:10px 0}details[data-glossary] input{font-size:16px;max-width:100%}}
 @media(prefers-reduced-motion:reduce){.s6e01-flow .flow-arrow circle{animation:none}}
 </style>
-<script is:inline src="/images/blog/s6e01/reader.js"></script>
+<script is:inline src="/images/blog/s6e01/flow-motion.js"></script>
