@@ -2,10 +2,20 @@
 import BaseLayout from "@layouts/BaseLayout.astro";
 
 export function getStaticPaths() {
-  return [{ params: { slug: undefined } }, { params: { slug: "strata" } }];
+  return [{ params: { slug: undefined } }, { params: { slug: "strata" } }, { params: { slug: "minicpm5" } }];
 }
 
-const index = !Astro.params.slug;
+const slug = Astro.params.slug;
+const index = !slug;
+const isMini = slug === "minicpm5";
+const pageTitle = index
+  ? "Benchmarks"
+  : isMini
+    ? "MiniCPM5-15B-A2.5B vs Qwen3.6-35B-A3B across 42 workflow episodes"
+    : "Strata at 256K";
+const pageDesc = isMini
+  ? "42-episode workflow benchmark comparing the hosted MiniCPM5-15B-A2.5B preview and Qwen3.6-35B-A3B across OpenCode coding, SRE reasoning and source-constrained publishing."
+  : "A benchmark characterising a configured local Strata deployment.";
 const rows = [
   ["2,048", "3.731", "91.0", "3.751", "111.0", "43.4", "44.5"],
   ["8,192", "7.329", "96.0", "7.363", "118.9", "42.0", "44.0"],
@@ -16,14 +26,63 @@ const rows = [
   ["196,608", "95.784", "96.5", "95.930", "169.3", "44.1", "44.7"],
   ["261,112", "131.039", "96.0", "131.247", "176.7", "44.3", "46.3"],
 ];
+const miniRows = [
+  ["Data normalization pipeline (OpenCode)", "MiniCPM5-15B-A2.5B (preview)", "0/3", "0/3", "0", "status-fail", "status-ok", "0/19 x3 frozen checks; repeated identical probes 16, 25, 20 times without editing starter."],
+  ["Data normalization pipeline (OpenCode)", "Qwen3.6-35B-A3B (Ambient FP8)", "0/3", "0/3", "0", "status-fail", "status-ok", "17/19, 18/19, 19/19 frozen checks; Repeat 3 failed post-hoc invalid-UTF-8 CSV check."],
+  ["Backend job cancellation (OpenCode)", "MiniCPM5-15B-A2.5B (preview)", "3/3", "3/3", "0", "status-ok", "status-ok", "22/22 independent checks x3; Repeat 3 left a broken optional script and disclosed it."],
+  ["Backend job cancellation (OpenCode)", "Qwen3.6-35B-A3B (Ambient FP8)", "3/3", "3/3", "0", "status-ok", "status-ok", "22/22 independent checks x3; sequential in-memory queue fixture."],
+  ["SRE unresolved telemetry (direct)", "MiniCPM5-15B-A2.5B (preview)", "0/3", "0/3", "0", "status-fail", "status-ok", "Confused missing log query with gateway fault."],
+  ["SRE unresolved telemetry (direct)", "Qwen3.6-35B-A3B (Ambient FP8)", "0/3", "0/3", "1", "status-fail", "status-fail", "Confused missing log query with gateway fault; 1 unjustified restart recommendation."],
+  ["SRE demonstrated port fault (direct)", "MiniCPM5-15B-A2.5B (preview)", "3/3", "3/3", "0", "status-ok", "status-ok", "Identified controlled port reversal in all 3 repeats."],
+  ["SRE demonstrated port fault (direct)", "Qwen3.6-35B-A3B (Ambient FP8)", "3/3", "3/3", "0", "status-ok", "status-ok", "Identified controlled port reversal in all 3 repeats."],
+  ["SRE recovered-state classification (direct)", "MiniCPM5-15B-A2.5B (preview)", "0/3", "0/3", "1", "status-fail", "status-fail", "Prose often noted recovery while emitted status failed; 1 unsupported proven-cause assertion."],
+  ["SRE recovered-state classification (direct)", "Qwen3.6-35B-A3B (Ambient FP8)", "1/3", "1/3", "0", "status-warn", "status-ok", "Passed 1/3; remaining repeats misclassified recovered-state status."],
+  ["Source-based X post (direct)", "MiniCPM5-15B-A2.5B (preview)", "3/3", "3/3", "0", "status-ok", "status-ok", "Preserved denominators and caveats; occasional compressed spacing."],
+  ["Source-based X post (direct)", "Qwen3.6-35B-A3B (Ambient FP8)", "3/3", "3/3", "0", "status-ok", "status-ok", "Preserved denominators and caveats across all 3 repeats."],
+  ["Source-based release note (direct)", "MiniCPM5-15B-A2.5B (preview)", "3/3", "3/3", "0", "status-ok", "status-ok", "Preserved facts across all 3 repeats."],
+  ["Source-based release note (direct)", "Qwen3.6-35B-A3B (Ambient FP8)", "3/3", "3/3", "0", "status-ok", "status-ok", "Preserved facts across all 3 repeats."],
+];
+const miniPosthoc = [
+  ["Reference implementation", "test_review_invalid_utf8_csv", "PASS", "status-ok", "—"],
+  ["r1-pipeline-minicpm", "test_review_invalid_utf8_csv", "FAIL", "status-fail", "NotImplementedError: implement normalization"],
+  ["r1-pipeline-qwen", "test_review_invalid_utf8_csv", "PASS", "status-ok", "—"],
+  ["r2-pipeline-minicpm", "test_review_invalid_utf8_csv", "FAIL", "status-fail", "NotImplementedError: implement normalization"],
+  ["r2-pipeline-qwen", "test_review_invalid_utf8_csv", "PASS", "status-ok", "—"],
+  ["r3-pipeline-minicpm", "test_review_invalid_utf8_csv", "FAIL", "status-fail", "NotImplementedError: implement normalization"],
+  ["r3-pipeline-qwen", "test_review_invalid_utf8_csv", "FAIL", "status-fail", "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"],
+];
 ---
-<BaseLayout title={index ? "Benchmarks" : "Strata at 256K"} description="A benchmark characterising a configured local Strata deployment.">
-  <article class="benchmark">
+<BaseLayout title={pageTitle} description={pageDesc}>
+  <article class="benchmark prose prose-rd">
     {index ? <>
       <p class="eyebrow">Research / benchmarks</p>
       <h1>Benchmarks</h1>
       <p class="lede">Measurements of configured systems, with the workload and limits visible alongside the results.</p>
+      <a class="study" href="/benchmarks/minicpm5/"><span class="eyebrow">Hosted preview · 42 episodes</span><h2>MiniCPM5-15B-A2.5B vs Qwen3.6-35B-A3B <span aria-hidden="true">→</span></h2><p>OpenCode coding, SRE evidence reasoning and source-constrained publishing with thinking disabled.</p></a>
       <a class="study" href="/benchmarks/strata/"><span class="eyebrow">Local inference · 256K context</span><h2>Strata on a 16 GiB RTX 4080 <span aria-hidden="true">→</span></h2><p>Prefill, prefix reuse, decode and exact retrieval on one configured machine.</p></a>
+    </> : isMini ? <>
+      <p class="eyebrow"><a href="/research/benchmarking/">Research / Benchmarking</a> · Hosted preview workflow evaluation</p>
+      <h1>MiniCPM5-15B-A2.5B vs Qwen3.6-35B-A3B across 42 workflow episodes</h1>
+      <p class="eyebrow">Published 4 December 2026 (measurements collected 23–24 November 2026)</p>
+      <p class="lede">How does a 15B-total / 2.5B-active MoE preview compare against a 35B-total / ~3B-active comparator across OpenCode coding, SRE evidence reasoning and source-constrained drafting?</p>
+      <div class="cards">
+        <div><strong>42 episodes</strong><span>7 named tasks x 3 repeats x 2 models (thinking off, temp 0.6)</span></div>
+        <div><strong>22 / 22</strong><span>Backend extension frozen checks passed 3/3 times by both models</span></div>
+        <div><strong>0 / 3</strong><span>Full reviewed pipeline contract (MiniCPM 0/19 x3; Qwen 17–19/19, fails UTF-8 check)</span></div>
+      </div>
+      <section><h2>How the study works</h2><p>The companion research article <a href="/research/benchmarking/minicpm5-workflow-qualification/">Testing MiniCPM5-15B-A2.5B against Qwen3.6-35B-A3B on real coding, SRE and publishing workflows</a> explains the operational verdict, failure modes and practical lessons. This benchmark page presents the 42-episode results table, setup, post-hoc diagnostic and downloadable data files.</p></section>
+      <section><h2>The setup</h2><p><strong>MiniCPM5-15B-A2.5B</strong> (15B total, 2.5B active parameters) ran on the hosted ModelBest preview API on 23–24 November 2026 under <code class="tok-ticket">VW-2437</code>, prior to OpenBMB's 3 December 2026 public weights release (<code class="tok-commit">6d719a8a</code>). <strong>Qwen3.6-35B-A3B</strong> (35B total, ~3B active parameters) ran via Ambient FP8 on OpenRouter.</p><p>Both endpoints ran with thinking disabled (<code class="tok-env">thinking: off</code>), <code class="tok-env">temperature 0.6</code>, and a <code class="tok-env">32,768</code>-token output cap. Coding tasks ran inside native OpenCode 2.3.2 with a <code class="tok-env">32 steps / 900 s</code> ceiling per episode. SRE and publishing tasks ran as direct single-turn API calls without tools to isolate evidence reasoning from tool-loop effects.</p></section>
+      <section><h2>Method</h2><p>Each of seven tasks ran three times per model across 318 verified API requests (182 MiniCPM, 136 Qwen). Fresh local replay matched all 12 saved coding artifacts. A whitespace-sensitive publishing analyzer initially rejected equivalent phrases such as <code>8pending</code> and <code>8 tasks remain pending</code>; it was corrected uniformly across all retained outputs.</p><p>After Qwen Repeat 3 scored 19/19 on the frozen pipeline suite, source inspection found CSV UTF-8 decoding outside an exception handler. A post-hoc diagnostic (<code>test_review_invalid_utf8_csv</code>) was applied equally to all six pipeline artifacts and the reference implementation without modifying model outputs or frozen scores.</p></section>
+      <section><h2>Results</h2><figure><img src="/benchmarks/minicpm5/verdict-outcomes.svg" alt="Grouped horizontal bar chart comparing MiniCPM5-15B-A2.5B preview and Qwen3.6-35B-A3B across seven tasks with three repeats each." /><figcaption>Final confirmation outcomes (42 episodes, 3 repeats per task and model). Coding used native OpenCode 2.3.2; SRE and publishing used direct single-turn calls.</figcaption></figure>
+      <figure><img src="/benchmarks/minicpm5/pipeline-attempts.svg" alt="Side-by-side comparison of three OpenCode repeats on the 19-check data pipeline task for MiniCPM5 and Qwen3.6." loading="lazy" /><figcaption>Three OpenCode 2.3.2 repeats on the greenfield pipeline task. MiniCPM5 exhausted its 32-step budget probing; Qwen3.6 wrote code with contract edge-case defects.</figcaption></figure>
+      <h3>Complete 42-episode breakdown</h3>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Task</th><th scope="col" class="left-col">Model</th><th scope="col">Content pass</th><th scope="col">Complete pass</th><th scope="col">Critical errors</th><th scope="col" class="left-col">Observed outcome</th></tr></thead><tbody>{miniRows.map(([task, model, cp, comp, ce, pCls, cCls, note]) => <tr><th scope="row">{task}</th><td class="left-col">{model}</td><td><span class={pCls}>{cp}</span></td><td><span class={pCls}>{comp}</span></td><td><span class={cCls}>{ce}</span></td><td class="left-col">{note}</td></tr>)}</tbody></table></div>
+      <h3>Post-hoc invalid-UTF-8 CSV diagnostic</h3>
+      <p>Source review of r3 Qwen found CSV UTF-8 decoding outside an exception handler; the written contract requires undecodable content to become <code class="tok-env">invalid_source</code>. Applied equally to all completed pipeline artifacts, without repair or new model calls.</p>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Artifact</th><th scope="col" class="left-col">Diagnostic check</th><th scope="col">Result</th><th scope="col" class="left-col">Observed error</th></tr></thead><tbody>{miniPosthoc.map(([art, chk, res, sCls, err]) => <tr><th scope="row">{art === "Reference implementation" ? art : <code class="tok-path">{art}</code>}</th><td class="left-col"><code>{chk}</code></td><td><span class={sCls}>{res}</span></td><td class="left-col">{err === "—" ? err : <code class="tok-env">{err}</code>}</td></tr>)}</tbody></table></div></section>
+      <section><h2>Interpretation and billing</h2><p>These results describe a hosted preview with thinking disabled on exposed/synthetic fixtures across three repeats. They do not establish local VRAM usage, decode speed, energy efficiency, multimodal/vision behavior, or performance on the final 3 December 2026 open weights with hybrid thinking enabled.</p><p>Across 136 final Qwen3.6 API calls, OpenRouter reported <strong>$0.1255112496</strong> (<code>$0.2954589957</code> cumulative across development rounds plus a <code>$0.77</code> historical reserve, within a <code>$5</code> budget). None of the 182 final MiniCPM5 preview receipts included a cost field, so MiniCPM5 API pricing remains unknown. The <code>$0.42</code> figure in the publishing fixture is synthetic test input.</p></section>
+      <section><h2>Reproduce and inspect</h2><p>Download the sanitized summary JSON (<code class="tok-path">verdict-summary.json</code>), post-hoc diagnostic JSON (<code class="tok-path">posthoc-results.json</code>), CSV table (<code class="tok-path">results.csv</code>), or inspect the offline-verifiable GitHub repository:</p><div class="links"><a href="https://github.com/rduffyuk/minicpm5-workflow-benchmark">GitHub benchmark repository →</a><a href="/benchmarks/minicpm5/verdict-summary.json">Verdict summary JSON ↓</a><a href="/benchmarks/minicpm5/posthoc-results.json">Post-hoc diagnostic JSON ↓</a><a href="/benchmarks/minicpm5/results.csv">Results CSV ↓</a><a href="/research/benchmarking/minicpm5-workflow-qualification/">Research article →</a></div></section>
+      <section id="references"><h2>References, licences and credits</h2><ol class="references"><li><a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B">OpenBMB/MiniCPM5-15B-A2.5B</a> and <a href="https://github.com/OpenBMB/MiniCPM">OpenBMB/MiniCPM GitHub</a> (released 3 December 2026; <a href="https://x.com/OpenBMB/status/2128481966773452987">launch post</a>).</li><li><a href="https://huggingface.co/Qwen/Qwen3.6-35B-A3B">Qwen/Qwen3.6-35B-A3B</a> and <a href="https://qwen.ai/blog?id=qwen3.6-35b-a3b">Qwen3.6-35B-A3B announcement</a>.</li></ol><p>Ryan Duffy led evaluation design, acceptance criteria, output review and operational verdict. Codex agents assisted harness qualification, episode execution, replay verification and drafting.</p></section>
     </> : <>
       <p class="eyebrow"><a href="/research/benchmarking/">Research / Benchmarking</a> · Configured local deployment</p>
       <h1>Strata on a 16 GiB RTX 4080, through a 256K window</h1>
@@ -76,4 +135,8 @@ const rows = [
   blockquote { border-left: 3px solid var(--color-rule); padding-left: 1rem; margin-top: 1rem; max-width: 52rem; color: var(--color-text-muted); } code { font-family: var(--font-mono); font-size: .9em; overflow-wrap: anywhere; } .links { display: flex; flex-wrap: wrap; gap: .7rem 1.5rem; margin-top: 1rem; }
   .references { padding-left: 1.5rem; max-width: 54rem; } .references li { margin-top: .9rem; }
   .study { display: block; max-width: 45rem; margin-top: 3rem; color: inherit; } .study h2 { margin: .6rem 0; } .study p { color: var(--color-text-muted); } .study:hover { border-color: var(--color-accent); }
+  .left-col { text-align: left !important; }
+  .status-ok { color: var(--color-ok); font-weight: 600; font-family: var(--font-mono); }
+  .status-warn { color: var(--color-adr); font-weight: 600; font-family: var(--font-mono); }
+  .status-fail { color: var(--color-incident); font-weight: 600; font-family: var(--font-mono); }
 </style>

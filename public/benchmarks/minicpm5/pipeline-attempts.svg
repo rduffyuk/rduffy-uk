@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">Greenfield Data Pipeline: Frozen Checks Across Three Repeats</title>
+  <desc id="desc">Side-by-side comparison of MiniCPM5 and Qwen3.6 across 3 OpenCode repeats on the 19-check data pipeline task.</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .title { font: 700 18px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #111827; }
+    .subtitle { font: 400 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #4b5563; }
+    .label { font: 600 13px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #1f2937; }
+    .note { font: 400 11.5px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #6b7280; }
+    .val { font: 700 12px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; fill: #111827; }
+    .warn { font: 600 11.5px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #b45309; }
+    .crit { font: 600 11.5px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #b91c1c; }
+    .grid { stroke: #e5e7eb; stroke-width: 1; }
+    .row-sep { stroke: #f3f4f6; stroke-width: 1; }
+    .track { fill: #f3f4f6; stroke: #e5e7eb; stroke-width: 1; }
+    .minicpm { fill: #6d28d9; }
+    .qwen { fill: #0f766e; }
+    .qwen-partial { fill: #5eead4; stroke: #0f766e; stroke-width: 1; }
+  </style>
+  <rect class="bg" width="960" height="400" rx="8" />
+  <text class="title" x="28" y="36">Greenfield pipeline in OpenCode: 19 frozen checks across 3 repeats</text>
+  <text class="subtitle" x="28" y="57">Budget: 32 steps / 900 seconds per episode · MiniCPM looped on probes; Qwen wrote code with contract edge-case bugs</text>
+  <rect x="28" y="80" width="440" height="270" rx="8" fill="#faf5ff" stroke="#ddd6fe" />
+  <text class="label" x="46" y="106">MiniCPM5-15B-A2.5B (ModelBest preview)</text>
+  <text class="note" x="46" y="124">Starter code left unchanged in all 3 runs</text>
+  <text class="label" x="46" y="152">Repeat 1</text>
+  <rect class="track" x="124" y="140" width="260" height="16" rx="3" />
+  <text class="val" x="394" y="152">0/19</text>
+  <text class="note" x="46" y="172">16 identical probes · hit 32-step cap</text>
+  <text class="label" x="46" y="216">Repeat 2</text>
+  <rect class="track" x="124" y="204" width="260" height="16" rx="3" />
+  <text class="val" x="394" y="216">0/19</text>
+  <text class="note" x="46" y="236">25 identical probes · hit 32-step cap</text>
+  <text class="label" x="46" y="280">Repeat 3</text>
+  <rect class="track" x="124" y="268" width="260" height="16" rx="3" />
+  <text class="val" x="394" y="280">0/19</text>
+  <text class="note" x="46" y="300">20 identical probes · 0 tool errors, found CSV strict mode</text>
+  <rect x="492" y="80" width="440" height="270" rx="8" fill="#f0fdfa" stroke="#99f6e4" />
+  <text class="label" x="510" y="106">Qwen3.6-35B-A3B (Ambient FP8)</text>
+  <text class="note" x="510" y="124">Delivered code in all 3 runs; 0/3 on full reviewed contract</text>
+  <text class="label" x="510" y="152">Repeat 1</text>
+  <rect class="track" x="588" y="140" width="260" height="16" rx="3" />
+  <rect class="qwen" x="588" y="140" width="232.6" height="16" rx="3" />
+  <text class="val" x="858" y="152">17/19</text>
+  <text class="note" x="510" y="172">Mishandled timestamp ordering and canonical values</text>
+  <text class="label" x="510" y="216">Repeat 2</text>
+  <rect class="track" x="588" y="204" width="260" height="16" rx="3" />
+  <rect class="qwen" x="588" y="204" width="246.3" height="16" rx="3" />
+  <text class="val" x="858" y="216">18/19</text>
+  <text class="note" x="510" y="236">Reported CSV data row 1 as row 2 under contract</text>
+  <text class="label" x="510" y="280">Repeat 3</text>
+  <rect class="track" x="588" y="268" width="260" height="16" rx="3" />
+  <rect class="qwen-partial" x="588" y="268" width="260.0" height="16" rx="3" />
+  <text class="val" x="858" y="280">19/19</text>
+  <text class="warn" x="510" y="300">Passed frozen suite; crashed on invalid UTF-8 CSV check</text>
+  <text class="note" x="28" y="382">Source: VW-2437 verdict-v8 &amp; posthoc-results.json. Reference passed test_review_invalid_utf8_csv; Qwen Repeat 3 raised UnicodeDecodeError.</text>
+</svg>
