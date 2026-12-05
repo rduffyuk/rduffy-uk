@@ -384,6 +384,6 @@ That's Episode 4.
 
 *This is Episode 3 of "Season 3: Building in Public" — documenting what happens when you expose a search system to the internet without checking what it's searching.*
 
-**Previous**: [Episode 2 — Streaming Journals: Kafka Meets LLMs](/posts/season-3-episode-2-streaming-journals)
+**Previous**: [Episode 2 — Streaming Journals: Kafka Meets LLMs](/writing/season-3-episode-2-streaming-journals/)
 **Next**: [Episode 4 — MCP Everywhere](/posts/season-3-episode-4-mcp-everywhere) (Coming Soon)
 **Complete Series**: [Season 3](/tags/season-3/)

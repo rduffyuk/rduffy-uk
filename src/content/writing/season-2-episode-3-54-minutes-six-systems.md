@@ -912,7 +912,7 @@ Episode 4 will show if these systems survive contact with reality. Or if we need
 
 *Previous Episode*: [48 Hours Later: From Validation to Velocity](/posts/season-2-episode-2-validation-to-velocity)
 *Next Episode*: [TBD - Integration Testing or New Systems]
-*Complete Series*: [Season 2 Overview](/tags/season-2/)
+*Complete Series*: [Season 2 Overview](/writing/#season-2)
 
 ---
 

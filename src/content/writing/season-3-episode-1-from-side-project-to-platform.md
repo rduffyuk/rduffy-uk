@@ -644,8 +644,8 @@ Massive thanks to all maintainers. Your work enables platforms like Rootweaver.
 
 *This is Episode 1 of "Season 3: Platform Engineering in Public" — documenting the 3.5-month transformation from hobbyist AI project to production platform engineering.*
 
-*Previous Episode*: [From Interview to Implementation: Perfect 100/100 Anthropic Alignment](/posts/season-2-episode-5)
-*Next Episode*: [Streaming Journals: Kafka Meets LLMs](/posts/season-3-episode-2) *(coming soon)*
+*Previous Episode*: [From Interview to Implementation: Perfect 100/100 Anthropic Alignment](/writing/season-2-episode-5-anthropic-patterns/)
+*Next Episode*: [Streaming Journals: Kafka Meets LLMs](/writing/season-3-episode-2-streaming-journals/) *(coming soon)*
 *Complete Series*: [Season 3](/tags/season-3/)
 
 ---
