@@ -85,7 +85,7 @@ const seasonMeta = (n: number) =>
           <p>The story from the beginning</p>
         </div>
         {seasonNumbers.slice(1).map((n) => (
-          <details class="season">
+          <details class="season" id={`season-${n}`}>
             <summary>
               <span>
                 <strong>{SEASONS[n]?.name ?? `Season ${n}`}</strong>

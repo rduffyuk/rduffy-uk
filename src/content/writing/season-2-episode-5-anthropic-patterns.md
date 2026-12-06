@@ -95,7 +95,7 @@ reading_time: 42 min
 
 ### Saturday Evening, October 12: Post-Crisis Recovery
 
-*Previous Episode Context: See [Episode 4 - Three Systems, One Weekend](/posts/season-2-episode-4-three-systems-parallel-testing) for full Oct 11-13 timeline*
+*Previous Episode Context: See [Episode 4 - Three Systems, One Weekend](/writing/season-2-episode-4-three-systems-parallel-testing/) for full Oct 11-13 timeline*
 
 **Saturday, October 12, 2025 evening**. Recovery day after Friday's Neural Vault crisis.
 
@@ -2139,9 +2139,9 @@ The philosophical question remains: Is AI-assisted execution the future? Yes. Bu
 
 *This is Episode 5 of "Season 2: Building in Public" - From interview gaps to Anthropic patterns in one day*
 
-*Previous Episode*: [Episode 4 - Three Systems, Parallel Testing](/posts/season-2-episode-4)
+*Previous Episode*: [Episode 4 - Three Systems, Parallel Testing](/writing/season-2-episode-4-three-systems-parallel-testing/)
 *Next Episode*: Coming soon - Blog automation with quality gates
-*Complete Series*: [Season 2 Overview](/tags/season-2/)
+*Complete Series*: [Season 2 Overview](/writing/#season-2)
 
 ---
 
