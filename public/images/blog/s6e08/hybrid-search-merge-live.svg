@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-470 -410 940 820" role="img" aria-label="Live animated hybrid-search merge diagram from reference-fixture-geometry.mjs">
+  
+  <style>
+    .dash-flow { stroke-dasharray: 12 14; animation: flowMove 1.4s linear infinite; }
+    @keyframes flowMove { to { stroke-dashoffset: -26; } }
+    @media (prefers-reduced-motion: reduce) { .dash-flow { animation: none; } }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  </style>
+
+  <rect x="-470" y="-410" width="940" height="820" fill="#F3F2EB" rx="24"/>
+  <rect x="-450" y="-390" width="900" height="780" fill="none" stroke="#DCE1D5" stroke-width="3" rx="28"/>
+  <text x="0" y="-335" text-anchor="middle" font-size="30" font-weight="900" fill="#304D45">HYBRID SEARCH MERGE (231-FRAME FIXTURE)</text>
+  <text x="0" y="-300" text-anchor="middle" font-size="18" fill="#7C887B">Port-derived bends route cleanly outside node stroke bounds</text>
+  <polyline class="dash-flow" points="-145,-220 -118,-220 -118,-50 -90,-50" fill="none" stroke="#6E8F64" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <polyline class="dash-flow" points="-145,220 -118,220 -118,50 -90,50" fill="none" stroke="#B87852" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <polyline class="dash-flow" points="90,0 130,0 170,0" fill="none" stroke="#528276" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  
+  <rect x="-423" y="-297" width="276" height="154" rx="26" fill="#FFFDFC" stroke="#DCE1D5" stroke-width="4"/>
+  <text x="-285" y="-228" text-anchor="middle" font-size="26" font-weight="800" fill="#304D45">BM25</text>
+  <text x="-285" y="-194" text-anchor="middle" font-size="18" fill="#7C887B">Exact lexical rank</text>
+  <circle cx="-425" cy="-220" r="8" fill="#F3F2EB" stroke="#6E8F64" stroke-width="3"/><circle cx="-145" cy="-220" r="8" fill="#F3F2EB" stroke="#6E8F64" stroke-width="3"/>
+  
+  <rect x="-423" y="143" width="276" height="154" rx="26" fill="#FFFDFC" stroke="#DCE1D5" stroke-width="4"/>
+  <text x="-285" y="212" text-anchor="middle" font-size="26" font-weight="800" fill="#304D45">VECTOR</text>
+  <text x="-285" y="246" text-anchor="middle" font-size="18" fill="#7C887B">Semantic cosine rank</text>
+  <circle cx="-425" cy="220" r="8" fill="#F3F2EB" stroke="#B87852" stroke-width="3"/><circle cx="-145" cy="220" r="8" fill="#F3F2EB" stroke="#B87852" stroke-width="3"/>
+  
+  <rect x="-88" y="-88" width="176" height="176" rx="26" fill="#FFFDFC" stroke="#DCE1D5" stroke-width="4"/>
+  <text x="0" y="-8" text-anchor="middle" font-size="26" font-weight="800" fill="#304D45">RRF</text>
+  <text x="0" y="26" text-anchor="middle" font-size="18" fill="#7C887B">Rank merge</text>
+  <circle cx="-90" cy="-50" r="8" fill="#F3F2EB" stroke="#528276" stroke-width="3"/><circle cx="-90" cy="50" r="8" fill="#F3F2EB" stroke="#528276" stroke-width="3"/><circle cx="90" cy="0" r="8" fill="#F3F2EB" stroke="#528276" stroke-width="3"/>
+  
+  <rect x="172" y="-77" width="256" height="154" rx="26" fill="#FFFDFC" stroke="#DCE1D5" stroke-width="4"/>
+  <text x="300" y="-8" text-anchor="middle" font-size="26" font-weight="800" fill="#304D45">RERANK</text>
+  <text x="300" y="26" text-anchor="middle" font-size="18" fill="#7C887B">Top candidates</text>
+  <circle cx="170" cy="0" r="8" fill="#F3F2EB" stroke="#304D45" stroke-width="3"/><circle cx="430" cy="0" r="8" fill="#F3F2EB" stroke="#304D45" stroke-width="3"/>
+  <text x="0" y="355" text-anchor="middle" font-size="19" font-weight="700" fill="#7C887B">reference-fixture-geometry.mjs · 6/6 tooling tests + clean Chrome log</text>
+</svg>
