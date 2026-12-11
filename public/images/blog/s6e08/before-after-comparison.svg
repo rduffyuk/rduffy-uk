@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-label="Before and after comparison showing source tests passing while visuals failed vs model-backed exclusion repair">
+  
+  <style>
+    .dash-flow { stroke-dasharray: 12 14; animation: flowMove 1.4s linear infinite; }
+    @keyframes flowMove { to { stroke-dashoffset: -26; } }
+    @media (prefers-reduced-motion: reduce) { .dash-flow { animation: none; } }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  </style>
+
+  <rect x="0" y="0" width="1200" height="620" fill="#F3F2EB" rx="20"/>
+  <!-- Left Card: BEFORE -->
+  <rect x="24" y="24" width="564" height="572" rx="18" fill="#FFFDFC" stroke="#C95A49" stroke-width="3"/>
+  <rect x="44" y="42" width="305" height="32" rx="8" fill="#FDECE8" stroke="#C95A49" stroke-width="1.5"/>
+  <text x="196" y="63" text-anchor="middle" font-size="14" font-weight="800" fill="#C95A49">BEFORE &#183; 5/5 SOURCE TESTS GREEN</text>
+  <text x="306" y="106" text-anchor="middle" font-size="22" font-weight="800" fill="#304D45">Unbounded Layout &amp; Missing Bars</text>
+
+  <rect x="126" y="135" width="360" height="64" rx="14" fill="#F3F2EB" stroke="#DCE1D5" stroke-width="2.5"/>
+  <text x="306" y="173" text-anchor="middle" font-size="18" font-weight="800" fill="#304D45">CACHE (3 WARMED KEYS)</text>
+  <rect x="126" y="340" width="360" height="64" rx="14" fill="#F3F2EB" stroke="#DCE1D5" stroke-width="2.5"/>
+  <text x="306" y="378" text-anchor="middle" font-size="18" font-weight="800" fill="#304D45">DATABASE (COLD MISSES)</text>
+
+  <line x1="190" y1="199" x2="190" y2="340" stroke="#B87852" stroke-width="5"/>
+  <line x1="306" y1="199" x2="306" y2="340" stroke="#B87852" stroke-width="5"/>
+  <line x1="422" y1="199" x2="422" y2="340" stroke="#B87852" stroke-width="5"/>
+
+  <text x="190" y="275" text-anchor="middle" font-size="20" font-weight="900" fill="#C95A49">Key A</text>
+  <text x="306" y="275" text-anchor="middle" font-size="20" font-weight="900" fill="#C95A49">Key B</text>
+  <text x="422" y="275" text-anchor="middle" font-size="20" font-weight="900" fill="#C95A49">Key C</text>
+  <text x="306" y="314" text-anchor="middle" font-size="15" font-weight="700" fill="#C95A49">Labels collide directly inside connector lanes</text>
+
+  <rect x="64" y="438" width="484" height="126" rx="12" fill="#FBF8F5" stroke="#DCE1D5" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="306" y="486" text-anchor="middle" font-size="18" font-weight="800" fill="#C95A49">Proportional bars invisible in MP4 export</text>
+  <text x="306" y="516" text-anchor="middle" font-size="15" fill="#7C887B">No shared QuantityBar scale &amp; no decoded-frame pixel check</text>
+
+  <!-- Right Card: AFTER -->
+  <rect x="612" y="24" width="564" height="572" rx="18" fill="#FFFDFC" stroke="#6E8F64" stroke-width="3"/>
+  <rect x="632" y="42" width="330" height="32" rx="8" fill="#E9F2E6" stroke="#6E8F64" stroke-width="1.5"/>
+  <text x="797" y="63" text-anchor="middle" font-size="14" font-weight="800" fill="#6E8F64">AFTER &#183; 341 DECODED MP4 FRAMES OK</text>
+  <text x="894" y="106" text-anchor="middle" font-size="22" font-weight="800" fill="#304D45">Model-Backed Exclusions &amp; Scale</text>
+
+  <rect x="714" y="135" width="360" height="64" rx="14" fill="#F3F2EB" stroke="#DCE1D5" stroke-width="2.5"/>
+  <text x="894" y="173" text-anchor="middle" font-size="18" font-weight="800" fill="#304D45">CACHE (NAMED PORTS)</text>
+  <rect x="714" y="340" width="360" height="64" rx="14" fill="#F3F2EB" stroke="#DCE1D5" stroke-width="2.5"/>
+  <text x="894" y="378" text-anchor="middle" font-size="18" font-weight="800" fill="#304D45">DATABASE (NAMED PORTS)</text>
+
+  <!-- Routed connectors cleanly outside exclusion boxes -->
+  <polyline class="dash-flow" points="755,199 718,232 718,298 755,340" fill="none" stroke="#6E8F64" stroke-width="4.5" stroke-linecap="round"/>
+  <polyline class="dash-flow" points="860,199 845,232 845,298 860,340" fill="none" stroke="#6E8F64" stroke-width="4.5" stroke-linecap="round"/>
+  <polyline class="dash-flow" points="1032,199 1072,232 1072,298 1032,340" fill="none" stroke="#6E8F64" stroke-width="4.5" stroke-linecap="round"/>
+
+  <rect x="744" y="246" width="76" height="36" rx="8" fill="#FFFDFC" stroke="#D5AC92" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="782" y="270" text-anchor="middle" font-size="17" font-weight="800" fill="#B87852">Key A</text>
+  <rect x="862" y="246" width="76" height="36" rx="8" fill="#FFFDFC" stroke="#D5AC92" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="900" y="270" text-anchor="middle" font-size="17" font-weight="800" fill="#B87852">Key B</text>
+  <rect x="974" y="246" width="76" height="36" rx="8" fill="#FFFDFC" stroke="#D5AC92" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="1012" y="270" text-anchor="middle" font-size="17" font-weight="800" fill="#B87852">Key C</text>
+  <text x="894" y="320" text-anchor="middle" font-size="15" font-weight="700" fill="#6E8F64">48-step segment check guarantees zero label overlap</text>
+
+  <!-- Proportional bars -->
+  <rect x="652" y="438" width="484" height="126" rx="12" fill="#F7FAF6" stroke="#6E8F64" stroke-width="2"/>
+  <text x="670" y="468" font-size="15" font-weight="700" fill="#304D45">1,000 reads</text>
+  <rect x="780" y="454" width="260" height="18" rx="4" fill="#528276"/>
+  <text x="1050" y="468" font-size="14" font-weight="700" fill="#7C887B">480 px</text>
+
+  <text x="670" y="502" font-size="15" font-weight="700" fill="#304D45">997 cache</text>
+  <rect x="780" y="488" width="259.2" height="18" rx="4" fill="#6E8F64"/>
+  <text x="1050" y="502" font-size="14" font-weight="700" fill="#7C887B">478.56 px</text>
+
+  <text x="670" y="536" font-size="15" font-weight="700" fill="#304D45">3 DB hits</text>
+  <rect x="780" y="522" width="2" height="18" rx="1" fill="#B87852"/>
+  <text x="794" y="536" font-size="14" font-weight="800" fill="#B87852">1.44 px (visible &amp; checked)</text>
+</svg>
