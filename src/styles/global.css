@@ -500,6 +500,28 @@
 .prose.prose-rd figure:not(.flow) { margin: 1.5em 0; }
 .prose.prose-rd video { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--color-border); border-radius: 8px; background: #0b111a; }
 .prose.prose-rd figcaption { font-size: 0.875rem; color: var(--color-text-muted); margin-top: 0.55em; line-height: 1.5; }
+.prose.prose-rd figure.flow { background: #121318; border: 1px solid #2b2d37; border-radius: 10px; padding: 16px; margin: 1.5em 0; color: #e9eaee; }
+.prose.prose-rd figure.flow figcaption { color: #aab0bc; margin-top: 0; margin-bottom: 0.75em; }
+.prose.prose-rd figure.flow .flow-track { display: grid; grid-template-columns: 1fr minmax(35px, 74px) 1fr minmax(35px, 74px) 1fr; align-items: center; justify-items: center; text-align: center; min-height: 100px; }
+.prose.prose-rd figure.flow .flow-node { display: grid; justify-items: center; font-size: 0.86rem; color: #e9eaee; }
+.prose.prose-rd figure.flow .flow-node small { color: #aab0bc; }
+.prose.prose-rd figure.flow .flow-node svg { width: 36px; height: 36px; padding: 8px; fill: none; stroke: #e9eaee; stroke-width: 1.5; background: #1c1e24; border-radius: 50%; margin: 8px; }
+.prose.prose-rd figure.flow .flow-arrow { width: 100%; max-width: 78px; overflow: visible; }
+.prose.prose-rd figure.flow .flow-arrow path { fill: none; stroke: #aa91ff; stroke-width: 1.5; stroke-dasharray: 3 7; }
+.prose.prose-rd figure.flow .flow-arrow path.arrowhead { stroke-dasharray: none; }
+.prose.prose-rd figure.flow .flow-arrow circle { fill: #d5c6ff; animation: rw-flow-dot 1.4s linear infinite; }
+.prose.prose-rd figure.flow.paused circle { animation-play-state: paused; }
+@keyframes rw-flow-dot { to { transform: translateX(68px); } }
+.prose.prose-rd figure.flow .motion-button { background: #22232c; border: 1px solid #56516b; color: #eee; padding: 5px 9px; border-radius: 5px; margin-top: 8px; font-size: 0.8rem; }
+.prose.prose-rd details[data-glossary] .term[hidden] { display: none; }
+@media (max-width: 600px) {
+  .prose.prose-rd figure.flow .flow-track { grid-template-columns: 1fr; gap: 4px; }
+  .prose.prose-rd figure.flow .flow-arrow { width: 46px; max-height: 22px; transform: rotate(90deg); margin: 10px 0; }
+  .prose.prose-rd details[data-glossary] input { font-size: 16px; max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prose.prose-rd figure.flow .flow-arrow circle { animation: none; }
+}
 
 :target { scroll-margin-block: 1rem; }
 
