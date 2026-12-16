@@ -1,10 +1,13 @@
 {
   "name": "rduffy-uk",
+  "main": "worker.mjs",
   "compatibility_date": "2026-05-27",
   "workers_dev": false,
   "preview_urls": false,
   "assets": {
-    "directory": "dist"
+    "directory": "dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/video/*"]
   },
   "observability": {
     "enabled": false,
@@ -27,7 +30,9 @@
       "workers_dev": true,
       "preview_urls": false,
       "assets": {
-        "directory": "dist"
+        "directory": "dist",
+        "binding": "ASSETS",
+        "run_worker_first": ["/video/*"]
       }
     }
   }
