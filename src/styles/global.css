@@ -496,7 +496,10 @@
 .prose.prose-rd table { font-size: 0.875rem; border-collapse: collapse; margin-block: 1.3em; }
 .prose.prose-rd th,
 .prose.prose-rd td { border: 1px solid var(--color-border); padding: 0.5rem 0.75rem; text-align: left; }
-.prose.prose-rd img { border: 1px solid var(--color-border); border-radius: 8px; margin-inline: auto; }
+.prose.prose-rd img { display: block; width: 100%; max-width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: 8px; margin-inline: auto; }
+.prose.prose-rd figure:not(.flow) { margin: 1.5em 0; }
+.prose.prose-rd video { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--color-border); border-radius: 8px; background: #0b111a; }
+.prose.prose-rd figcaption { font-size: 0.875rem; color: var(--color-text-muted); margin-top: 0.55em; line-height: 1.5; }
 
 :target { scroll-margin-block: 1rem; }
 
