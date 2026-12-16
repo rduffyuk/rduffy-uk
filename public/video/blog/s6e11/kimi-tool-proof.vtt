@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00.000 --> 00:03.000
+Kimi Code CLI asks Rootweaver what its code graph can verify about learning-related modules.
+
+00:03.000 --> 00:11.000
+Read-only get_pdg_stats returns 12,873 nodes, 23,381 edges, and a fresh graph flag.
+
+00:11.000 --> 00:29.500
+Read-only search_modules runs with the query learning and returns its reviewed JSON output.
+
+00:29.500 --> 00:38.500
+The answer separates the verified graph counts and 30 matches from what these calls cannot prove.
+
+00:38.500 --> 00:44.500
+This is a polished replay of a real read-only run. Timing is reconstructed; private path prefixes and opaque path-derived IDs were removed.
