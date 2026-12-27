@@ -1,0 +1,404 @@
+{
+  "benchmark": "LongMemEval_S (N=500, longmemeval_s_cleaned.json)",
+  "execution_surface": "Live isolated PostgreSQL 19.0 (vector 0.8.7, pg_textsearch 1.6.1, age 1.8.0, FORCE RLS)",
+  "extensions": {
+    "age": "1.8.0",
+    "pg_textsearch": "1.6.1",
+    "pg_trgm": "1.6",
+    "plpgsql": "1.0",
+    "vector": "0.8.7"
+  },
+  "pg_version": "PostgreSQL 19.0 (Debian 19.0-2.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "rls_verification": {
+    "rls_negative_tenant": "__nonexistent_tenant__",
+    "sessions_visible": 0,
+    "observations_visible": 0,
+    "spans_visible": 0,
+    "status": "PASS"
+  },
+  "upstream_scoring_script": {
+    "filename": "upstream_print_qa_metrics.py",
+    "repo": "https://github.com/xiaowu0162/LongMemEval",
+    "sha256": "e9283933a0cefb7a0ded7365e436ae3d1be5aac41853325e6155d83bf07607f0"
+  },
+  "ingest_provenance": {
+    "observer_model": "openai/gpt-6-luna",
+    "observer_unique_sessions": 23867,
+    "observer_cost_usd": 3.848023,
+    "reflector_model": "openai/gpt-6-luna",
+    "reflector_user_ledgers": 500,
+    "reflector_cost_usd": 0.886742,
+    "total_ingest_llm_cost_usd": 4.734765,
+    "embedding_model": "Qwen/Qwen3-Embedding-8B",
+    "embedding_storage_fp16_dim": 4096,
+    "embedding_hnsw_fp16_dim": 2560,
+    "hnsw_params": {
+      "m": 16,
+      "ef_construction": 64
+    },
+    "ppr_damping_alpha": 0.15,
+    "ingest_note": "Embeddings and observer/reflector outputs were computed question-blind once and cached across reader replays; serving/retrieval inside PostgreSQL 19.0 requires 0 GPU."
+  },
+  "statistical_checks": {
+    "wilson_95_micro": {
+      "gpt5mini": {
+        "micro": 0.924,
+        "ci_low": 0.8974,
+        "ci_high": 0.9441,
+        "half_width_pp": 2.34
+      },
+      "gpt6luna": {
+        "micro": 0.91,
+        "ci_low": 0.8817,
+        "ci_high": 0.9321,
+        "half_width_pp": 2.52
+      },
+      "gpt6luna_generic": {
+        "micro": 0.912,
+        "ci_low": 0.8839,
+        "ci_high": 0.9338,
+        "half_width_pp": 2.49
+      }
+    },
+    "abstention_misses": {
+      "gpt5mini": [
+        "031748ae_abs",
+        "09ba9854_abs",
+        "a96c20ee_abs"
+      ],
+      "gpt6luna": [
+        "031748ae_abs",
+        "09ba9854_abs",
+        "eeda8a6d_abs"
+      ],
+      "gpt6luna_generic": [
+        "09ba9854_abs",
+        "gpt4_70e84552_abs"
+      ]
+    },
+    "paired_vs_hybrid_baseline": {
+      "wins": 25,
+      "losses": 15,
+      "both_correct": 430,
+      "both_wrong": 30,
+      "mcnemar_exact_two_sided_p": 0.15386,
+      "by_category": {
+        "knowledge-update": {
+          "n": 78,
+          "base_correct": 75,
+          "new_correct": 76,
+          "base_acc": 0.9615,
+          "new_acc": 0.9744,
+          "delta_pp": 1.28
+        },
+        "multi-session": {
+          "n": 133,
+          "base_correct": 103,
+          "new_correct": 108,
+          "base_acc": 0.7744,
+          "new_acc": 0.812,
+          "delta_pp": 3.76
+        },
+        "single-session-assistant": {
+          "n": 56,
+          "base_correct": 56,
+          "new_correct": 56,
+          "base_acc": 1.0,
+          "new_acc": 1.0,
+          "delta_pp": 0.0
+        },
+        "single-session-preference": {
+          "n": 30,
+          "base_correct": 26,
+          "new_correct": 27,
+          "base_acc": 0.8667,
+          "new_acc": 0.9,
+          "delta_pp": 3.33
+        },
+        "single-session-user": {
+          "n": 70,
+          "base_correct": 67,
+          "new_correct": 67,
+          "base_acc": 0.9571,
+          "new_acc": 0.9571,
+          "delta_pp": 0.0
+        },
+        "temporal-reasoning": {
+          "n": 133,
+          "base_correct": 118,
+          "new_correct": 121,
+          "base_acc": 0.8872,
+          "new_acc": 0.9098,
+          "delta_pp": 2.26
+        }
+      }
+    },
+    "paired_dev_vs_generic_prompt": {
+      "wins": 14,
+      "losses": 13,
+      "both_correct": 442,
+      "both_wrong": 31,
+      "mcnemar_exact_two_sided_p": 1.0
+    }
+  },
+  "live_pg19_retrieval": {
+    "gold_session_recall_micro": 0.9673,
+    "gold_session_recall_macro_6cat": 0.9646,
+    "gold_turn_recall_micro": 0.9687,
+    "rendered_answer_coverage_micro": 0.7576,
+    "avg_context_chars": 31517.0,
+    "hnsw_2560_vs_exact_4096_top6_overlap": 0.913,
+    "latency_ms": {
+      "p50": 269.02,
+      "p95": 378.3,
+      "p99": 487.99,
+      "mean": 274.75
+    },
+    "bm25_errors": 0
+  },
+  "prompts": {
+    "reader_system_prompt": "You are Rootweaver Memory QA. Excerpts are ordered chronologically by session date; later dated facts supersede earlier contradicting facts. CRITICAL ABSTENTION & QUALIFIER RULES: (1) Never infer '0' or '0 times' just because an activity, item, or price is missing from the excerpts—if the requested entity, fact, or leg is not mentioned, explicitly state that the provided history does not contain that information. (2) Strictly verify qualifiers (e.g., an 'undergrad course project' is NOT a 'conference', a 'bus fare' is NOT a 'taxi fare'). Do not substitute a mismatched event. (3) Do NOT over-refuse direct single-session entailments: when a retrieved user or assistant turn clearly establishes the answer via an unambiguous paraphrase, standard calendar holiday (e.g., Valentine's Day = February 14), or explicit list/table entry, answer directly from that turn instead of abstaining for lack of verbatim wording.\n\nYou are given BOTH a question-blind Crystallized Observational Memory ledger (with bitemporal latest-state updates, resolved dates, and deduplicated event counts), query-conditioned hybrid+PPR observations, AND verbatim retrieved sessions.\n- Cross-check all three carefully: use the ledger to avoid missing items or double-counting across sessions, and verify exact wording, numbers, and dates against the verbatim sessions.\n- When two dated records conflict on a singular attribute or updated state, treat the verbatim retrieved session and the LATEST session_date as authoritative over any (SUPERSEDED) entry.\n- For personal preference/recommendation questions, explicitly incorporate relevant owned items, hobbies, and preferences from CRYSTALLIZED USER STATE & OWNED ITEMS.\n- For counts ('How many...') or Yes/No comparisons, double-check the ledger and verbatim turns so nothing is missed or double-counted, then state the conclusion decisively.\n- If the requested fact is genuinely absent from both ledger and verbatim sessions, clearly state that the information is not available.",
+    "reader_system_prompt_note": "Primary runs (gpt5mini, gpt6luna) used this error-analysis-informed reader prompt containing 3 concrete examples.",
+    "generic_reader_system_prompt": "You are a memory question-answering assistant. Excerpts are ordered chronologically by session date; later dated facts supersede earlier contradicting facts.\n\nRules:\n1. Never infer '0' or '0 times' just because an activity, item, or amount is missing from the excerpts. If the requested entity or fact is not present in the provided history, explicitly state that the history does not contain that information.\n2. Strictly verify qualifiers and event types against the excerpts; do not substitute a mismatched entity, category, or event.\n3. Do not over-refuse direct entailments: when a retrieved turn clearly establishes the answer via unambiguous paraphrase, standard calendar knowledge, or an explicit list/table entry, answer directly.\n\nYou are given a question-blind Crystallized Observational Memory ledger (with bitemporal latest-state updates, resolved dates, and deduplicated event counts), query-conditioned hybrid+PPR observations, and verbatim retrieved sessions.\n- Cross-check all three carefully: use the ledger to avoid missing items or double-counting across sessions, and verify exact wording, numbers, and dates against the verbatim sessions.\n- When two dated records conflict on a singular attribute or updated state, treat the verbatim retrieved session and the LATEST session_date as authoritative over any (SUPERSEDED) entry.\n- For preference or recommendation questions, incorporate relevant owned items, hobbies, and preferences from the ledger.\n- For counts or comparisons, double-check the ledger and verbatim turns before stating the conclusion decisively.\n- If the requested fact is genuinely absent from both ledger and verbatim sessions, clearly state that the information is not available.",
+    "generic_reader_system_prompt_note": "Zero-example generic prompt used in the gpt6luna_generic sensitivity check (McNemar exact two-sided p=1.0 vs dev-informed prompt).",
+    "observer_system_prompt_excerpt": "BATCH_OBSERVER_SYSTEM_PROMPT = (\n    \"You are an ingest-time memory observer. You will receive numbered chat sessions \"\n    \"([SESSION 1], [SESSION 2], ...) between a user and an assistant. For EACH session \"\n    \"independently, extract ONLY concrete, user-specific facts, events, counts, owned items, \"\n    \"preferences, plans, updates, or named entities.\\n\\n\"\n    \"Rules:\\n\"\n    \"1. Preserve exact [SESSION N] header lines in order for EVERY session provided.\\n\"\n    \"2. Under each [SESSION N], output up to 6 concise bullets starting with '- '.\\n\"\n    \"3. Prefix each bullet with one canonical tag: [MEDICAL], [SHOPPING], [HOME], [TRAVEL], \"\n    \"[EVENT], [PREFERENCE], [OWNED], [WORK], [HOBBY], [PERSON], [UPDATE], [FACT].\\n\"\n    \"4. Resolve relative dates (e.g., 'yesterday', 'last month') against that session's \"\n    \"session_date into [YYYY-MM-DD] or [YYYY-MM] when possible.\\n\"\n    \"5. Keep exact names, numbers, quantities, brands, stores, places, and titles.\\n\"\n    \"6. If a session has NO user-specific facts (purely generic Q&A), write exactly:\\n\"\n    \"- NONE\\n\"\n    \"Do NOT merge facts across different sessions.\"\n)",
+    "reflector_system_prompt_excerpt": "BITEMPORAL_REFLECTOR_SYSTEM_PROMPT = (\n    \"You are a bitemporal memory reflector consolidating dated session observations from \"\n    \"ONE user's history into a compact, accurate reference ledger. Do NOT invent anything \"\n    \"not supported by the observations.\\n\\n\"\n    \"Produce EXACTLY two sections:\\n\\n\"\n    \"CRYSTALLIZED USER STATE & OWNED ITEMS:\\n\"\n    \"- Compact bullets capturing the user's ACTIVE identity attributes, preferences, hobbies, \"\n    \"recurring constraints, pets, home/work details, and currently owned gear/items.\\n\"\n    \"- BITEMPORAL RULE: If two sessions state conflicting values for a singular user attribute \"\n    \"or an updated state, keep ONLY the value from the LATEST session_date here.\\n\\n\"\n    \"CONSOLIDATED BITEMPORAL ENTITY & EVENT LEDGER:\\n\"\n    \"- Deduplicated chronological ledger grouped by topic/category. Merge repeated mentions \"\n    \"of the SAME event/item so nothing is double-counted. Preserve exact dates, counts, \"\n    \"names, stores, and locations.\\n\"\n    \"- When a later session updates or replaces an earlier state, list the latest state and \"\n    \"mark the earlier entry as (SUPERSEDED by [sXX | YYYY-MM-DD]).\\n\"\n    \"Keep total output concise, factual, and accurate.\"\n)"
+  },
+  "runs": [
+    {
+      "tag": "gpt5mini",
+      "reader_model": "openai/gpt-5-mini",
+      "judge_model": "openai/gpt-4o-2024-08-06",
+      "n": 500,
+      "avg_prompt_tokens": 7858.5,
+      "avg_completion_tokens": 1068.9,
+      "cost_usd": 2.536528,
+      "elapsed_s": 301.0,
+      "metrics": {
+        "n": 500,
+        "micro_accuracy": 0.924,
+        "macro_6_category_accuracy": 0.9251,
+        "per_category": {
+          "single-session-user": {
+            "count": 70,
+            "judged": 70,
+            "correct": 68,
+            "accuracy": 0.9714
+          },
+          "single-session-assistant": {
+            "count": 56,
+            "judged": 56,
+            "correct": 56,
+            "accuracy": 1.0
+          },
+          "single-session-preference": {
+            "count": 30,
+            "judged": 30,
+            "correct": 25,
+            "accuracy": 0.8333
+          },
+          "temporal-reasoning": {
+            "count": 133,
+            "judged": 133,
+            "correct": 124,
+            "accuracy": 0.9323
+          },
+          "knowledge-update": {
+            "count": 78,
+            "judged": 78,
+            "correct": 74,
+            "accuracy": 0.9487
+          },
+          "multi-session": {
+            "count": 133,
+            "judged": 133,
+            "correct": 115,
+            "accuracy": 0.8647
+          }
+        },
+        "abstention_diagnostic": {
+          "count": 30,
+          "accuracy": 0.9,
+          "note": "Overlapping subset; retained in original question_type for 6-category macro."
+        },
+        "empty_completions": 0,
+        "truncated_completions": 0,
+        "malformed_judge_verdicts": 0,
+        "reader_errors": 0,
+        "judge_errors": 0,
+        "total_reader_attempts": 500,
+        "total_judge_attempts": 500,
+        "total_reader_cost_usd": 2.051176,
+        "total_judge_cost_usd": 0.46351,
+        "total_cost_usd": 2.514705
+      },
+      "upstream_stdout": "Evaluation results by task:\n\tsingle-session-user: 0.9714 (70)\n\tsingle-session-preference: 0.8333 (30)\n\tsingle-session-assistant: 1.0 (56)\n\tmulti-session: 0.8647 (133)\n\ttemporal-reasoning: 0.9323 (133)\n\tknowledge-update: 0.9487 (78)\n\nTask-averaged Accuracy: 0.9251\nOverall Accuracy: 0.924\nAbstention Accuracy: 0.9 (30)",
+      "cost_breakdown": {
+        "initial_run_cost_usd": 2.513191,
+        "retry_cost_usd": 0.023337,
+        "total_spend_usd": 2.536528,
+        "merged_500_rows_reader_cost_usd": 2.051176,
+        "merged_500_rows_judge_cost_usd": 0.46351,
+        "merged_500_rows_cost_usd": 2.514705,
+        "retries": 2,
+        "retried_question_ids": [
+          "gpt4_372c3eed",
+          "gpt4_7abb270c"
+        ],
+        "retry_note": "2 rows (gpt4_372c3eed, gpt4_7abb270c) hit max_tokens=4096 and were retried at max_tokens=12288 ($0.023337); $0.021823 delta vs merged_500_rows_cost_usd is the cost of the 2 superseded initial attempts."
+      }
+    },
+    {
+      "tag": "gpt6luna",
+      "reader_model": "openai/gpt-6-luna",
+      "judge_model": "openai/gpt-4o-2024-08-06",
+      "n": 500,
+      "avg_prompt_tokens": 7858.5,
+      "avg_completion_tokens": 215.8,
+      "cost_usd": 0.81772,
+      "elapsed_s": 142.27,
+      "metrics": {
+        "n": 500,
+        "micro_accuracy": 0.91,
+        "macro_6_category_accuracy": 0.9261,
+        "per_category": {
+          "single-session-user": {
+            "count": 70,
+            "judged": 70,
+            "correct": 66,
+            "accuracy": 0.9429
+          },
+          "single-session-assistant": {
+            "count": 56,
+            "judged": 56,
+            "correct": 55,
+            "accuracy": 0.9821
+          },
+          "single-session-preference": {
+            "count": 30,
+            "judged": 30,
+            "correct": 28,
+            "accuracy": 0.9333
+          },
+          "temporal-reasoning": {
+            "count": 133,
+            "judged": 133,
+            "correct": 121,
+            "accuracy": 0.9098
+          },
+          "knowledge-update": {
+            "count": 78,
+            "judged": 78,
+            "correct": 75,
+            "accuracy": 0.9615
+          },
+          "multi-session": {
+            "count": 133,
+            "judged": 133,
+            "correct": 110,
+            "accuracy": 0.8271
+          }
+        },
+        "abstention_diagnostic": {
+          "count": 30,
+          "accuracy": 0.9,
+          "note": "Overlapping subset; retained in original question_type for 6-category macro."
+        },
+        "empty_completions": 0,
+        "truncated_completions": 0,
+        "malformed_judge_verdicts": 0,
+        "reader_errors": 0,
+        "judge_errors": 0,
+        "total_reader_attempts": 500,
+        "total_judge_attempts": 500,
+        "total_reader_cost_usd": 0.545053,
+        "total_judge_cost_usd": 0.272664,
+        "total_cost_usd": 0.81772
+      },
+      "upstream_stdout": "Evaluation results by task:\n\tsingle-session-user: 0.9429 (70)\n\tsingle-session-preference: 0.9333 (30)\n\tsingle-session-assistant: 0.9821 (56)\n\tmulti-session: 0.8271 (133)\n\ttemporal-reasoning: 0.9098 (133)\n\tknowledge-update: 0.9615 (78)\n\nTask-averaged Accuracy: 0.9261\nOverall Accuracy: 0.91\nAbstention Accuracy: 0.9 (30)",
+      "cost_breakdown": {
+        "reader_cost_usd": 0.545053,
+        "judge_cost_usd": 0.272664,
+        "total_spend_usd": 0.81772,
+        "retries": 0
+      }
+    },
+    {
+      "tag": "gpt6luna_generic",
+      "reader_model": "openai/gpt-6-luna",
+      "judge_model": "openai/gpt-4o-2024-08-06",
+      "n": 500,
+      "avg_prompt_tokens": 7707.4,
+      "avg_completion_tokens": 137.6,
+      "cost_usd": 0.310671,
+      "elapsed_s": 111.14,
+      "metrics": {
+        "n": 500,
+        "micro_accuracy": 0.912,
+        "macro_6_category_accuracy": 0.9266,
+        "per_category": {
+          "single-session-user": {
+            "count": 70,
+            "judged": 70,
+            "correct": 66,
+            "accuracy": 0.9429
+          },
+          "single-session-assistant": {
+            "count": 56,
+            "judged": 56,
+            "correct": 56,
+            "accuracy": 1.0
+          },
+          "single-session-preference": {
+            "count": 30,
+            "judged": 30,
+            "correct": 27,
+            "accuracy": 0.9
+          },
+          "temporal-reasoning": {
+            "count": 133,
+            "judged": 133,
+            "correct": 119,
+            "accuracy": 0.8947
+          },
+          "knowledge-update": {
+            "count": 78,
+            "judged": 78,
+            "correct": 77,
+            "accuracy": 0.9872
+          },
+          "multi-session": {
+            "count": 133,
+            "judged": 133,
+            "correct": 111,
+            "accuracy": 0.8346
+          }
+        },
+        "abstention_diagnostic": {
+          "count": 30,
+          "accuracy": 0.9333,
+          "note": "Overlapping subset; retained in original question_type for 6-category macro."
+        },
+        "empty_completions": 0,
+        "truncated_completions": 0,
+        "malformed_judge_verdicts": 0,
+        "reader_errors": 0,
+        "judge_errors": 0,
+        "total_reader_attempts": 500,
+        "total_judge_attempts": 500,
+        "total_reader_cost_usd": 0.073068,
+        "total_judge_cost_usd": 0.237608,
+        "total_cost_usd": 0.310671
+      },
+      "upstream_stdout": "Evaluation results by task:\n\tsingle-session-user: 0.9429 (70)\n\tsingle-session-preference: 0.9 (30)\n\tsingle-session-assistant: 1.0 (56)\n\tmulti-session: 0.8346 (133)\n\ttemporal-reasoning: 0.8947 (133)\n\tknowledge-update: 0.9872 (78)\n\nTask-averaged Accuracy: 0.9266\nOverall Accuracy: 0.912\nAbstention Accuracy: 0.9333 (30)",
+      "cost_breakdown": {
+        "reader_cost_usd": 0.073068,
+        "judge_cost_usd": 0.237608,
+        "total_spend_usd": 0.310671,
+        "pass1_uncached_total_spend_usd": 0.751103,
+        "retries": 0,
+        "cache_note": "Pass 2 retained the full 500-row JSONL; OpenRouter provider prompt caching served 3,852,219 / 3,853,719 prompt tokens ($0.310671 billed vs $0.751103 uncached Pass 1)."
+      }
+    }
+  ]
+}
