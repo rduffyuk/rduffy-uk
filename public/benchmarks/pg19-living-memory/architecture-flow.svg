@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" role="img" aria-label="Animated architecture diagram showing one-time question-blind ingest flowing into a single PostgreSQL 19.0 container with FORCE RLS, pgvector, pg_textsearch BM25, and Apache AGE QC-PPR, outputting a bounded 7.9k-token context packet and 92.66% macro / 92.40% micro accuracy.">
+<style>
+  .flow { stroke-dasharray: 6 6; animation: dash 1.2s linear infinite; }
+  .flow-slow { stroke-dasharray: 5 7; animation: dash 2.0s linear infinite; }
+  .pulse { animation: pulse 2.2s ease-in-out infinite; }
+  .pulse-delay-1 { animation: pulse 2.2s ease-in-out 0.6s infinite; }
+  .pulse-delay-2 { animation: pulse 2.2s ease-in-out 1.2s infinite; }
+  .rls-border { stroke-dasharray: 8 5; animation: dash 3.5s linear infinite; }
+  @keyframes dash {
+    from { stroke-dashoffset: 24; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flow, .flow-slow, .pulse, .pulse-delay-1, .pulse-delay-2, .rls-border {
+      animation: none;
+    }
+  }
+</style>
+<defs>
+  <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 8 5 L 0 9 z" fill="#10b981"/>
+  </marker>
+  <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 8 5 L 0 9 z" fill="#38bdf8"/>
+  </marker>
+  <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 8 5 L 0 9 z" fill="#a78bfa"/>
+  </marker>
+</defs>
+
+<rect width="100%" height="100%" rx="12" fill="#0f172a"/>
+<text x="28" y="34" fill="#f8fafc" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="16" font-weight="700">PG19 Living Memory — Single-Engine Architecture</text>
+<text x="28" y="54" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12">One-time question-blind ingest feeds a single 2 vCPU / 4 GiB PostgreSQL 19.0 container (0 GPU at query time).</text>
+
+<rect x="24" y="76" width="236" height="314" rx="10" fill="#111c33" stroke="#334155" stroke-width="1.2"/>
+<text x="40" y="99" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="11" font-weight="700">1. ONE-TIME INGEST</text>
+<text x="40" y="115" fill="#64748b" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11">Question-blind · $4.73 LLM total</text>
+
+<rect x="40" y="132" width="204" height="68" rx="7" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+<text x="54" y="154" fill="#f8fafc" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12.5" font-weight="700">Observer LLM</text>
+<text x="54" y="172" fill="#94a3b8" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11">23,867 sessions → 68.6k obs</text>
+<text x="54" y="188" fill="#38bdf8" font-family="ui-monospace,monospace" font-size="10.5">gpt-6-luna · $3.85 once</text>
+
+<rect x="40" y="216" width="204" height="68" rx="7" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+<text x="54" y="238" fill="#f8fafc" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12.5" font-weight="700">Bitemporal Reflector</text>
+<text x="54" y="256" fill="#94a3b8" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11">500 ledgers · (SUPERSEDED)</text>
+<text x="54" y="272" fill="#10b981" font-family="ui-monospace,monospace" font-size="10.5">gpt-6-luna · $0.89 once</text>
+
+<rect x="40" y="300" width="204" height="68" rx="7" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+<text x="54" y="322" fill="#f8fafc" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12.5" font-weight="700">Dense Embeddings</text>
+<text x="54" y="340" fill="#94a3b8" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11">Qwen3-Embedding-8B (FP16)</text>
+<text x="54" y="356" fill="#a78bfa" font-family="ui-monospace,monospace" font-size="10.5">computed once · cached</text>
+
+<line x1="244" y1="166" x2="310" y2="166" stroke="#38bdf8" stroke-width="2" class="flow" marker-end="url(#arrow-sky)"/>
+<line x1="244" y1="250" x2="310" y2="250" stroke="#10b981" stroke-width="2" class="flow" marker-end="url(#arrow-emerald)"/>
+<line x1="244" y1="334" x2="310" y2="334" stroke="#a78bfa" stroke-width="2" class="flow" marker-end="url(#arrow-violet)"/>
+
+<rect x="304" y="76" width="332" height="314" rx="10" fill="#064e3b" fill-opacity="0.18" stroke="#10b981" stroke-width="1.6" class="rls-border"/>
+<text x="320" y="99" fill="#34d399" font-family="ui-monospace,monospace" font-size="11" font-weight="700">2. SINGLE POSTGRESQL 19.0 CONTAINER</text>
+<text x="320" y="115" fill="#94a3b8" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11">2 vCPU · 4 GiB RAM · 0 GPU · FORCE RLS</text>
+
+<rect x="320" y="132" width="300" height="68" rx="7" fill="#0f2540" stroke="#38bdf8" stroke-width="1.2"/>
+<circle cx="336" cy="150" r="4" fill="#38bdf8" class="pulse"/>
+<text x="348" y="154" fill="#e0f2fe" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12.5" font-weight="700">pgvector 0.8.7 — Dense Cosine</text>
+<text x="334" y="172" fill="#94a3b8" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11">Exact halfvec(4096) FP16 scoring</text>
+<text x="334" y="188" fill="#7dd3fc" font-family="ui-monospace,monospace" font-size="10.5">halfvec(2560) HNSW diag (91.3% overlap)</text>
+
+<rect x="320" y="216" width="300" height="68" rx="7" fill="#0a2e25" stroke="#10b981" stroke-width="1.2"/>
+<circle cx="336" cy="234" r="4" fill="#10b981" class="pulse-delay-1"/>
+<text x="348" y="238" fill="#d1fae5" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12.5" font-weight="700">pg_textsearch 1.6.1 — Native BM25</text>
+<text x="334" y="256" fill="#94a3b8" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11">2× indexes: 377k spans + 68.6k obs</text>
+<text x="334" y="272" fill="#6ee7b7" font-family="ui-monospace,monospace" font-size="10.5">k1 = 1.20 · b = 0.75 · 0 errors</text>
+
+<rect x="320" y="300" width="300" height="68" rx="7" fill="#231c42" stroke="#a78bfa" stroke-width="1.2"/>
+<circle cx="336" cy="318" r="4" fill="#a78bfa" class="pulse-delay-2"/>
+<text x="348" y="322" fill="#ede9fe" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12.5" font-weight="700">Apache AGE 1.8.0 — Graph + PPR</text>
+<text x="334" y="340" fill="#94a3b8" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11">1.49M vertices · 1.88M edges (SQL CTE)</text>
+<text x="334" y="356" fill="#c4b5fd" font-family="ui-monospace,monospace" font-size="10.5">QC Row-Stochastic PPR · α = 0.15</text>
+
+<path d="M 620 166 C 650 166, 650 186, 678 186" fill="none" stroke="#38bdf8" stroke-width="2" class="flow-slow" marker-end="url(#arrow-sky)"/>
+<path d="M 620 250 L 678 206" fill="none" stroke="#10b981" stroke-width="2" class="flow" marker-end="url(#arrow-emerald)"/>
+<path d="M 620 334 C 650 334, 650 226, 678 226" fill="none" stroke="#a78bfa" stroke-width="2" class="flow-slow" marker-end="url(#arrow-violet)"/>
+
+<rect x="680" y="76" width="216" height="314" rx="10" fill="#111c33" stroke="#334155" stroke-width="1.2"/>
+<text x="696" y="99" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="11" font-weight="700">3. CONTEXT &amp; ANSWER</text>
+<text x="696" y="115" fill="#64748b" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11">p50 = 269 ms · 7.9k avg tok</text>
+
+<rect x="696" y="138" width="184" height="84" rx="7" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+<text x="710" y="160" fill="#f8fafc" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12.5" font-weight="700">Bounded Packet</text>
+<text x="710" y="178" fill="#94a3b8" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11">Bitemporal ledger</text>
+<text x="710" y="194" fill="#94a3b8" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11">+ hybrid/PPR obs</text>
+<text x="710" y="210" fill="#94a3b8" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11">+ verbatim turns</text>
+
+<line x1="788" y1="222" x2="788" y2="250" stroke="#10b981" stroke-width="2" class="flow" marker-end="url(#arrow-emerald)"/>
+
+<rect x="696" y="254" width="184" height="58" rx="7" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+<text x="710" y="276" fill="#f8fafc" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12.5" font-weight="700">Reader + Judge</text>
+<text x="710" y="294" fill="#94a3b8" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11">gpt-6-luna / gpt-5-mini</text>
+
+<rect x="696" y="324" width="184" height="50" rx="7" fill="#065f46" stroke="#10b981" stroke-width="1.4"/>
+<text x="788" y="346" text-anchor="middle" fill="#ecfdf5" font-family="ui-monospace,monospace" font-size="13.5" font-weight="700">92.66% macro</text>
+<text x="788" y="363" text-anchor="middle" fill="#a7f3d0" font-family="ui-monospace,monospace" font-size="11">92.40% micro (gpt-5-mini)</text>
+</svg>

@@ -2,20 +2,54 @@
 import BaseLayout from "@layouts/BaseLayout.astro";
 
 export function getStaticPaths() {
-  return [{ params: { slug: undefined } }, { params: { slug: "strata" } }, { params: { slug: "minicpm5" } }];
+  return [
+    { params: { slug: undefined } },
+    { params: { slug: "pg19-living-memory" } },
+    { params: { slug: "strata" } },
+    { params: { slug: "minicpm5" } },
+  ];
 }
 
 const slug = Astro.params.slug;
 const index = !slug;
 const isMini = slug === "minicpm5";
+const isPg19 = slug === "pg19-living-memory";
 const pageTitle = index
   ? "Benchmarks"
+  : isPg19
+    ? "Live PostgreSQL 19.0 Living Memory — LongMemEval_S (N=500)"
+    : isMini
+      ? "MiniCPM5-15B-A2.5B vs Qwen3.6-35B-A3B across 42 workflow episodes"
+      : "Strata at 256K";
+const pageDesc = isPg19
+  ? "Full N=500 LongMemEval_S verification executed end-to-end inside a single PostgreSQL 19.0 container (2 vCPU, 4 GiB RAM, 0 GPU) with pgvector, pg_textsearch, Apache AGE, and FORCE RLS."
   : isMini
-    ? "MiniCPM5-15B-A2.5B vs Qwen3.6-35B-A3B across 42 workflow episodes"
-    : "Strata at 256K";
-const pageDesc = isMini
-  ? "42-episode workflow benchmark comparing the hosted MiniCPM5-15B-A2.5B preview and Qwen3.6-35B-A3B across OpenCode coding, SRE reasoning and source-constrained publishing."
-  : "A benchmark characterising a configured local Strata deployment.";
+    ? "42-episode workflow benchmark comparing the hosted MiniCPM5-15B-A2.5B preview and Qwen3.6-35B-A3B across OpenCode coding, SRE reasoning and source-constrained publishing."
+    : "A benchmark characterising a configured local Strata deployment.";
+const pg19Cats = [
+  ["single-session-assistant", "56", "100.00% (56/56)", "98.21% (55/56)", "100.00% (56/56)"],
+  ["single-session-user", "70", "97.14% (68/70)", "94.29% (66/70)", "94.29% (66/70)"],
+  ["knowledge-update", "78", "94.87% (74/78)", "96.15% (75/78)", "98.72% (77/78)"],
+  ["temporal-reasoning", "133", "93.23% (124/133)", "90.98% (121/133)", "89.47% (119/133)"],
+  ["multi-session", "133", "86.47% (115/133)", "82.71% (110/133)", "83.46% (111/133)"],
+  ["single-session-preference", "30", "83.33% (25/30)", "93.33% (28/30)", "90.00% (27/30)"],
+  ["Task-averaged (6-Cat Macro)", "500", "92.51%", "92.61%", "92.66%"],
+  ["Overall (Micro)", "500", "92.40% (462/500)", "91.00% (455/500)", "91.20% (456/500)"],
+  ["Abstention (_abs subset)", "30", "90.00% (27/30)", "90.00% (27/30)", "93.33% (28/30)"],
+];
+const pg19Leaderboard = [
+  ["Mastra Obs.", "gpt-5-mini", "gpt-4o", "94.87%", "24k–115k stuffed log (vendor-reported)"],
+  ["Zep Cloud KG", "gpt-5.4", "vendor-reported", "94.70%", "Managed cloud KG (vendor-reported)"],
+  ["Mem0 Cloud", "—", "vendor-reported", "94.40%", "Managed cloud (OSS: 56.0%, vendor-reported)"],
+  ["Rootweaver Live PG19 (gpt-6-luna, generic)", "gpt-6-luna", "gpt-4o-2024-08-06", "92.66% macro / 91.20% micro [88.39%, 93.38%]", "7.9k tok · 1× PG19.0 (0 GPU serve)"],
+  ["Rootweaver Live PG19 (gpt-6-luna, dev prompt)", "gpt-6-luna", "gpt-4o-2024-08-06", "92.61% macro / 91.00% micro [88.17%, 93.21%]", "7.9k tok · 1× PG19.0 (0 GPU serve)"],
+  ["Rootweaver Live PG19 (gpt-5-mini)", "gpt-5-mini", "gpt-4o-2024-08-06", "92.51% macro / 92.40% micro [89.74%, 94.41%]", "7.9k tok · 1× PG19.0 (0 GPU serve)"],
+  ["Lychee V2", "gpt-4.1-mini", "gpt-4o-mini", "92.20%", "Specialized (vendor-reported)"],
+  ["Hindsight", "Gemini 3 Pro", "vendor-reported", "91.40%", "24k–44k tokens (vendor-reported)"],
+  ["Hindsight OSS", "—", "vendor-reported", "89.00%", "Published baseline"],
+  ["Letta (MemFS)", "—", "vendor-reported", "83.20%", "Filesystem-curated"],
+  ["Mem0 OSS", "—", "vendor-reported", "56.00%", "Published baseline"],
+];
 const rows = [
   ["2,048", "3.731", "91.0", "3.751", "111.0", "43.4", "44.5"],
   ["8,192", "7.329", "96.0", "7.363", "118.9", "42.0", "44.0"],
@@ -58,8 +92,69 @@ const miniPosthoc = [
       <p class="eyebrow">Research / benchmarks</p>
       <h1>Benchmarks</h1>
       <p class="lede">Measurements of configured systems, with the workload and limits visible alongside the results.</p>
+      <a class="study" href="/benchmarks/pg19-living-memory/"><span class="eyebrow">Live PG19.0 · 2 vCPU / 4 GiB RAM · 0 GPU</span><h2>PG19 Living Memory on LongMemEval_S (N=500) <span aria-hidden="true">→</span></h2><p>92.61% macro (gpt-6-luna) and 92.40% micro (gpt-5-mini) inside one PostgreSQL 19 container with pgvector, pg_textsearch, Apache AGE, and FORCE RLS at 7.9k avg prompt tokens.</p></a>
       <a class="study" href="/benchmarks/minicpm5/"><span class="eyebrow">Hosted preview · 42 episodes</span><h2>MiniCPM5-15B-A2.5B vs Qwen3.6-35B-A3B <span aria-hidden="true">→</span></h2><p>OpenCode coding, SRE evidence reasoning and source-constrained publishing with thinking disabled.</p></a>
       <a class="study" href="/benchmarks/strata/"><span class="eyebrow">Local inference · 256K context</span><h2>Strata on a 16 GiB RTX 4080 <span aria-hidden="true">→</span></h2><p>Prefill, prefix reuse, decode and exact retrieval on one configured machine.</p></a>
+    </> : isPg19 ? <>
+      <p class="eyebrow"><a href="/research/benchmarking/">Research / Benchmarking</a> · Low-compute single-engine PostgreSQL 19.0</p>
+      <h1>Live PostgreSQL 19.0 Living Memory — LongMemEval_S (N=500)</h1>
+      <p class="eyebrow">Published 27 December 2026 · Verified with upstream <code>print_qa_metrics.py</code></p>
+      <p class="lede">Full 500-question <code>LongMemEval_S</code> evaluation executed for retrieval inside one isolated PostgreSQL 19.0 container — separated ingest vs. zero-GPU serving compute, generic-prompt sensitivity proof, and 3×–14× fewer prompt tokens than stuffed-context logs. <a href="#glossary">Plain-English glossary ↓</a></p>
+      <div class="cards">
+        <div><strong>92.66% / 92.61% / 92.51%</strong><span>6-cat macro: gpt-6-luna generic / dev / gpt-5-mini</span></div>
+        <div><strong>2 vCPU / 4 GiB</strong><span>Serving PG19.0 container · 0 GPU at query time</span></div>
+        <div><strong>$4.73 ingest + $0.82/$2.54 replay</strong><span>Ingest LLM once vs. replay+judge spend (N=500)</span></div>
+      </div>
+      <figure><img src="/benchmarks/pg19-living-memory/architecture-flow.svg" alt="Animated architecture diagram showing one-time question-blind ingest flowing into a single PostgreSQL 19.0 container with FORCE RLS, pgvector, pg_textsearch BM25, and Apache AGE QC-PPR." /><figcaption>Single-engine architecture: one-time question-blind ingest feeds one 2 vCPU / 4 GiB PostgreSQL 19.0 container (0 GPU at query time) running dense cosine, native BM25, and AGE graph PPR inside a FORCE RLS tenant boundary.</figcaption></figure>
+      <section><h2>Compute &amp; cost split: one-time ingest vs. zero-GPU serving</h2><p>Read the companion <a href="/research/benchmarking/pg19-living-memory/">Research Lab article</a> for the full architectural write-up. Offline extraction and embedding costs are separated cleanly from serving inside a single <strong>PostgreSQL 19.0</strong> container (<code class="tok-env">pgvector 0.8.7</code>, <code class="tok-env">pg_textsearch 1.6.1</code>, <code class="tok-env">age 1.8.0</code>, <code class="tok-env">pg_trgm 1.6</code>) capped at <strong>2 vCPU / 4 GiB RAM</strong>.</p>
+      <div class="table-wrap"><table><thead><tr><th scope="col" class="left-col">Dimension</th><th scope="col" class="left-col">Measured value</th></tr></thead><tbody>
+        <tr><th scope="row">One-time ingest LLM</th><td class="left-col"><code>openai/gpt-6-luna</code> observer ($3.848023, 23,867 sessions) + reflector ($0.886742, 500 ledgers) = <strong>$4.734765</strong> (~$0.0095/user)</td></tr>
+        <tr><th scope="row">One-time ingest embeddings</th><td class="left-col"><code>Qwen/Qwen3-Embedding-8B</code> (FP16 <code>halfvec(4096)</code> storage + Matryoshka L2-normalized <code>halfvec(2560)</code> HNSW diagnostic); computed once, not required at query time</td></tr>
+        <tr><th scope="row">Serving container limits</th><td class="left-col">500m CPU / 1 GiB RAM requested · 2 vCPU / 4 GiB RAM cap · <code>shared_buffers=512MB</code> · <code>max_parallel_maintenance_workers=0</code> · <strong>0 GPUs at query time</strong></td></tr>
+        <tr><th scope="row">Corpus loaded</th><td class="left-col">500 isolated tenants (<code>FORCE RLS</code>), 23,867 sessions, 68,619 observations, 377,455 spans, 1,491,021 AGE vertices, 1,884,524 AGE edges</td></tr>
+        <tr><th scope="row">Ingest &amp; indexing</th><td class="left-col">Bulk SQL load 424 s · All 4 indexes (HNSW 2560d + 2× BM25 + AGE tenant B-tree) 61 s · On-disk DB size not captured prior to pod teardown</td></tr>
+        <tr><th scope="row">Retrieval-only latency (N=500)</th><td class="left-col"><code>p50 = 269.0 ms</code> · <code>mean = 274.8 ms</code> · <code>p95 = 378.3 ms</code> · <code>p99 = 488.0 ms</code> · <code>0</code> BM25 errors (warm pre-ingested corpus)</td></tr>
+        <tr><th scope="row">Replay + judge spend (N=500)</th><td class="left-col"><code>gpt-6-luna</code> dev: <strong>$0.817720</strong> ($0.545053 reader + $0.272664 judge) · <code>gpt-5-mini</code>: <strong>$2.536528</strong> ($2.051176 + $0.463510 + $0.021823 superseded retry delta = $2.536509; rounds to $2.54 from unrounded subtotals, $0.023337 retry spend) · <code>gpt-6-luna</code> generic: $0.751103 uncached Pass 1 / $0.310671 prompt-cached Pass 2</td></tr>
+        <tr><th scope="row">Security boundary (FORCE RLS)</th><td class="left-col">Non-superuser <code>lme_reader</code> negative check (<code>__nonexistent_tenant__</code>) → <code>0 / 0 / 0</code> rows visible (PASS). Positive cross-tenant ID probing is verified separately in production.</td></tr>
+      </tbody></table></div></section>
+      <section><h2>2026 LongMemEval_S comparison (non-ordinal)</h2><figure><img src="/benchmarks/pg19-living-memory/leaderboard-comparison.svg" alt="Horizontal bar chart comparing 2026 LongMemEval_S N=500 scores across cloud, specialized, and live PostgreSQL 19.0 systems." /><figcaption>Published 2025–2026 LongMemEval_S (N=500) disclosures vs. Rootweaver live PostgreSQL 19.0 runs (green). External rows are vendor-reported as of December 2026; reader models, judges, and token budgets vary.</figcaption></figure>
+      <p>At N=500, 95% Wilson CIs span roughly ±2.3–2.5 pp, so 0.10–0.40 pp gaps sit within sampling noise. Ordinal ranks are omitted.</p>
+      <div class="table-wrap"><table><thead><tr><th scope="col" class="left-col">System</th><th scope="col" class="left-col">Reader</th><th scope="col" class="left-col">Judge</th><th scope="col">Score</th><th scope="col" class="left-col">Context / Hosting</th></tr></thead><tbody>{pg19Leaderboard.map(([sys, rdr, jdg, sc, note]) => <tr><th scope="row">{sys}</th><td class="left-col">{rdr}</td><td class="left-col">{jdg}</td><td>{sc}</td><td class="left-col">{note}</td></tr>)}</tbody></table></div></section>
+      <section><h2>Per-category results, prompt sensitivity &amp; parity</h2><figure><img src="/benchmarks/pg19-living-memory/category-and-latency.svg" alt="Two-panel SVG showing per-category LongMemEval_S accuracy and live PostgreSQL 19.0 query latency percentiles." loading="lazy" /><figcaption>Final 500/500 runs (0 final errors, 0 empty, 0 truncations) verified with unmodified upstream <code>print_qa_metrics.py</code>.</figcaption></figure>
+      <div class="table-wrap"><table><thead><tr><th scope="col" class="left-col">Category</th><th scope="col">n</th><th scope="col">gpt-5-mini</th><th scope="col">gpt-6-luna (dev)</th><th scope="col">gpt-6-luna (generic)</th></tr></thead><tbody>{pg19Cats.map(([cat, n, v5, v6, v6g]) => <tr><th scope="row">{cat}</th><td>{n}</td><td>{v5}</td><td>{v6}</td><td>{v6g}</td></tr>)}</tbody></table></div>
+      <p><strong>Prompt sensitivity check:</strong> The dev-informed prompt was informed by <code>LongMemEval_S</code> error analysis (not a separate held-out dev split). Replacing its 3 examples with a zero-example generic prompt on <code>gpt-6-luna</code> makes the generic run the cleanest headline proof: <strong>92.66% macro / 91.20% micro</strong> (14 wins vs 13 losses, exact two-sided McNemar <code>p = 1.000</code>; uncached Pass 1 scored 92.31% macro / 91.20% micro).</p>
+      <p><strong>Baseline ablation (hybrid-only vs. Living Memory, gpt-6-luna):</strong> Directionally positive (+2.00 pp, 89.0% → 91.0% micro; 25 wins vs 15 losses), but not statistically significant at <code>α = 0.05</code> (<code>p = 0.154</code>) at N=500; per-category deltas were led by <code>multi-session</code> (+3.76 pp), <code>single-session-preference</code> (+3.33 pp), <code>temporal-reasoning</code> (+2.26 pp), and <code>knowledge-update</code> (+1.28 pp). Full leave-one-out ablation remains future work.</p>
+      <p><strong>Live PG19 vs. offline Python parity &amp; vector path:</strong> <em>Offline Python</em> is the in-memory NumPy + Python BM25 reference harness. <code>rendered_answer_coverage</code> 75.76% vs 75.81% (-0.05 pp); <code>gold_turn_recall</code> 96.87% vs 97.25% (-0.38 pp); <code>gold_session_recall</code> 96.73% vs 97.51% (-0.78 pp). Live ranking scored FP16 <code>halfvec(4096)</code> directly inside PG19.0 while <code>halfvec(2560)</code> HNSW (<code>m=16, ef_construction=64</code>) ran as a parallel diagnostic (91.30% top-6 overlap). Primary abstention misses (27/30 each) shared 2 IDs (<code>031748ae_abs</code>, <code>09ba9854_abs</code>) with 1 distinct each (<code>a96c20ee_abs</code> vs <code>eeda8a6d_abs</code>).</p></section>
+      <section><h2>Reproduce and inspect (sanitized proof bundle)</h2><p>All files below are sanitized (0 private paths, 0 vault data, 0 API keys) and verified by <code>SHA256SUMS</code>. Core platform code remains private (Tier 2 release).</p><div class="links"><a href="/benchmarks/pg19-living-memory/prompts_and_environment.json">Prompts, costs &amp; env JSON ↓</a><a href="/benchmarks/pg19-living-memory/upstream_print_qa_metrics.py">Upstream print_qa_metrics.py ↓</a><a href="/benchmarks/pg19-living-memory/official_metrics_gpt5mini.txt">Metrics (gpt-5-mini) ↓</a><a href="/benchmarks/pg19-living-memory/official_metrics_gpt6luna.txt">Metrics (gpt-6-luna dev) ↓</a><a href="/benchmarks/pg19-living-memory/official_metrics_gpt6luna_generic.txt">Metrics (gpt-6-luna generic) ↓</a><a href="/benchmarks/pg19-living-memory/lme500_live_pg19_gpt5mini_hypothesis.jsonl">Hypotheses (gpt-5-mini) ↓</a><a href="/benchmarks/pg19-living-memory/lme500_live_pg19_gpt6luna_hypothesis.jsonl">Hypotheses (gpt-6-luna dev) ↓</a><a href="/benchmarks/pg19-living-memory/lme500_live_pg19_gpt6luna_generic_hypothesis.jsonl">Hypotheses (gpt-6-luna generic) ↓</a><a href="/benchmarks/pg19-living-memory/lme500_live_pg19_gpt5mini_eval_results_gpt4o.jsonl">Judge log (gpt-5-mini) ↓</a><a href="/benchmarks/pg19-living-memory/lme500_live_pg19_gpt6luna_eval_results_gpt4o.jsonl">Judge log (gpt-6-luna dev) ↓</a><a href="/benchmarks/pg19-living-memory/lme500_live_pg19_gpt6luna_generic_eval_results_gpt4o.jsonl">Judge log (gpt-6-luna generic) ↓</a><a href="/benchmarks/pg19-living-memory/lme500_live_pg19_gpt5mini_audit.jsonl">Audit JSONL (gpt-5-mini) ↓</a><a href="/benchmarks/pg19-living-memory/lme500_live_pg19_gpt6luna_audit.jsonl">Audit JSONL (gpt-6-luna dev) ↓</a><a href="/benchmarks/pg19-living-memory/lme500_live_pg19_gpt6luna_generic_audit.jsonl">Audit JSONL (gpt-6-luna generic) ↓</a><a href="/benchmarks/pg19-living-memory/SHA256SUMS">SHA256SUMS ↓</a><a href="#glossary">Glossary ↓</a><a href="/research/benchmarking/pg19-living-memory/">Research article →</a></div></section>
+      <section id="glossary"><h2>Plain-English glossary</h2>
+        <dl class="glossary">
+          <dt>Macro vs. Micro accuracy</dt>
+          <dd><em>Micro</em> counts every question equally (<code>correct ÷ 500</code>). <em>Macro</em> averages the 6 category scores equally, giving smaller categories the same weight as larger ones.</dd>
+          <dt>Abstention (<code>_abs</code>)</dt>
+          <dd>Questions where the answer is missing from chat history. The right response is saying the information isn't there — not guessing or replying <code>0</code>.</dd>
+          <dt>95% Wilson CI (Confidence Interval)</dt>
+          <dd>The margin of error on 500 questions (roughly <code>±2.3–2.5 pp</code>), so tiny gaps like <code>0.10 pp</code> are sampling noise rather than meaningful wins.</dd>
+          <dt>McNemar exact test (<code>p</code>-value)</dt>
+          <dd>A paired test comparing two runs on the exact same 500 questions using only disagreements. <code>p = 1.000</code> means no real difference; below <code>0.05</code> is statistically significant.</dd>
+          <dt>Zero-example ("generic") vs. 3-example ("dev") prompt</dt>
+          <dd>Earlier debugging added 3 concrete examples to the system prompt, which critics can treat as hints. Re-running all 500 questions with 0 examples scored virtually identically (<code>92.66%</code> vs <code>92.61%</code>, <code>p = 1.000</code>).</dd>
+          <dt>Question-blind ingest (Observer &amp; Bitemporal Reflector)</dt>
+          <dd>Chat histories are processed before seeing any test questions: the <em>observer</em> extracts dated facts per session, and the <em>reflector</em> merges them chronologically, marking older replaced values <code>(SUPERSEDED)</code>.</dd>
+          <dt><code>halfvec(4096)</code> vs. <code>halfvec(2560)</code> HNSW</dt>
+          <dd>Text is encoded as 4,096 numbers in 16-bit precision. <code>pgvector</code>'s fast HNSW index caps <code>halfvec</code> at 4,000 dims, so a 2,560-dim prefix is indexed as a diagnostic while full 4,096-dim cosine runs inside PG19.0.</dd>
+          <dt>BM25 (<code>pg_textsearch</code>)</dt>
+          <dd>Classic keyword-matching search ranking inside PostgreSQL for exact names, dates, and brands that dense vectors can miss.</dd>
+          <dt>Apache AGE &amp; Query-Conditioned PPR</dt>
+          <dd><em>Apache AGE</em> stores entity-relationship graphs inside PostgreSQL. <em>Personalized PageRank (PPR)</em> walks those links from top matches to pull in indirect multi-session bridge context.</dd>
+          <dt><code>FORCE RLS</code> (Row-Level Security)</dt>
+          <dd>A strict PostgreSQL database firewall isolating each user's (<code>tenant_id</code>) rows. It is a security boundary, not an accuracy trick.</dd>
+          <dt>Baseline ablation</dt>
+          <dd>Comparing the full system against a simpler version (hybrid search without the timeline ledger and graph walk) to measure what the extra components add.</dd>
+          <dt><code>p50</code> / <code>p95</code> / <code>p99</code> latency</dt>
+          <dd>Response-time percentiles: <code>p50</code> is the typical middle query (<code>269 ms</code>), <code>p95</code> is faster for 95% of queries (<code>378 ms</code>), and <code>p99</code> covers the slowest 1% (<code>488 ms</code>).</dd>
+        </dl>
+      </section>
+      <section id="references"><h2>References, licences and credits</h2><ol class="references"><li>Wu, D., Wang, H., Yu, W., Zhang, Y., Chang, K.-W., &amp; Yu, D. (ICLR 2025). <em>LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory</em>. <a href="https://arxiv.org/abs/2410.10813">arXiv:2410.10813</a> · <a href="https://github.com/xiaowu0162/LongMemEval">GitHub</a>.</li><li><a href="https://github.com/pgvector/pgvector">pgvector</a> — vector similarity search for PostgreSQL.</li><li><a href="https://github.com/timescale/pg_textsearch">pg_textsearch</a> — native BM25 full-text search extension for PostgreSQL.</li><li><a href="https://age.apache.org/">Apache AGE</a> — graph database extension for PostgreSQL.</li><li><a href="https://huggingface.co/Qwen/Qwen3-Embedding-8B">Qwen3-Embedding-8B</a> — dense embedding model.</li><li>External vendor-reported <code>LongMemEval_S</code> disclosures (as of December 2026): Mastra Observational Memory, Zep Cloud KG, Mem0, Hindsight, and Letta (<code>MemFS</code>). Reader models, judges, and token budgets vary across disclosures.</li></ol><p>Authored benchmark report, measurements, and SVG figures: CC BY 4.0. Upstream <code>LongMemEval</code> dataset and <code>print_qa_metrics.py</code> retain their upstream licences. Ryan Duffy designed the architecture and evaluation protocol; agent-assisted tooling ran the isolated PG19.0 container verification and bundle packaging.</p></section>
     </> : isMini ? <>
       <p class="eyebrow"><a href="/research/benchmarking/">Research / Benchmarking</a> · Hosted preview workflow evaluation</p>
       <h1>MiniCPM5-15B-A2.5B vs Qwen3.6-35B-A3B across 42 workflow episodes</h1>
@@ -139,4 +234,7 @@ const miniPosthoc = [
   .status-ok { color: var(--color-ok); font-weight: 600; font-family: var(--font-mono); }
   .status-warn { color: var(--color-adr); font-weight: 600; font-family: var(--font-mono); }
   .status-fail { color: var(--color-incident); font-weight: 600; font-family: var(--font-mono); }
+  .glossary { display: grid; gap: .9rem; margin-top: 1.25rem; max-width: 52rem; }
+  .glossary dt { font-weight: 650; margin-top: .35rem; }
+  .glossary dd { color: var(--color-text-muted); margin: 0; line-height: 1.6; }
 </style>

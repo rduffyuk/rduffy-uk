@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" role="img" aria-label="Non-ordinal 2026 LongMemEval_S N=500 comparison highlighting three Rootweaver Live PG19 runs (gpt-6-luna generic 92.66%, gpt-6-luna dev prompt 92.61%, gpt-5-mini 92.51%) with 7.9k average prompt tokens.">
+<rect width="100%" height="100%" rx="12" fill="#0f172a"/>
+<text x="28" y="34" fill="#f8fafc" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="16" font-weight="700">LongMemEval_S (N=500) — Non-Ordinal 2026 Comparison vs. Live PG19.0</text>
+<text x="28" y="54" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12">N=500 · 95% Wilson CI ±2.3–2.5 pp on Rootweaver rows · External rows vendor-reported (varying judges/budgets).</text>
+<line x1="304.0" y1="64" x2="304.0" y2="438" stroke="#1e293b" stroke-width="1"/>
+<text x="304.0" y="454" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="11.5">0%</text>
+<line x1="406.5" y1="64" x2="406.5" y2="438" stroke="#1e293b" stroke-width="1"/>
+<text x="406.5" y="454" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="11.5">25%</text>
+<line x1="509.0" y1="64" x2="509.0" y2="438" stroke="#1e293b" stroke-width="1"/>
+<text x="509.0" y="454" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="11.5">50%</text>
+<line x1="611.5" y1="64" x2="611.5" y2="438" stroke="#1e293b" stroke-width="1"/>
+<text x="611.5" y="454" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="11.5">75%</text>
+<line x1="714.0" y1="64" x2="714.0" y2="438" stroke="#1e293b" stroke-width="1"/>
+<text x="714.0" y="454" text-anchor="middle" fill="#64748b" font-family="ui-monospace,monospace" font-size="11.5">100%</text>
+<text x="292" y="85" text-anchor="end" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12">Mastra Obs. (gpt-5-mini)</text>
+<rect x="304" y="72" width="389.0" height="20" rx="4" fill="#475569"/>
+<text x="700.0" y="86" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="11.5">94.87%</text>
+<text x="760" y="86" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">24k–115k stuffed · gpt-4o</text>
+<text x="292" y="119" text-anchor="end" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12">Zep Cloud KG (gpt-5.4)</text>
+<rect x="304" y="106" width="388.3" height="20" rx="4" fill="#475569"/>
+<text x="699.3" y="120" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="11.5">94.70%</text>
+<text x="760" y="120" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">managed cloud KG</text>
+<text x="292" y="153" text-anchor="end" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12">Mem0 Cloud</text>
+<rect x="304" y="140" width="387.0" height="20" rx="4" fill="#475569"/>
+<text x="698.0" y="154" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="11.5">94.40%</text>
+<text x="760" y="154" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">managed cloud</text>
+<rect x="16" y="170" width="888" height="28" rx="6" fill="#064e3b" fill-opacity="0.38"/>
+<text x="292" y="187" text-anchor="end" fill="#ecfdf5" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12" font-weight="700">Rootweaver PG19 (gpt-6-luna, generic)</text>
+<rect x="304" y="174" width="379.9" height="20" rx="4" fill="#10b981"/>
+<text x="690.9" y="188" fill="#ecfdf5" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">92.66%</text>
+<text x="760" y="188" fill="#a7f3d0" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">7.7k tok · 0 GPU serve</text>
+<rect x="16" y="204" width="888" height="28" rx="6" fill="#064e3b" fill-opacity="0.35"/>
+<text x="292" y="221" text-anchor="end" fill="#ecfdf5" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12" font-weight="700">Rootweaver PG19 (gpt-6-luna, dev)</text>
+<rect x="304" y="208" width="379.7" height="20" rx="4" fill="#10b981"/>
+<text x="690.7" y="222" fill="#ecfdf5" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">92.61%</text>
+<text x="760" y="222" fill="#a7f3d0" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">7.9k tok · 0 GPU serve</text>
+<rect x="16" y="238" width="888" height="28" rx="6" fill="#064e3b" fill-opacity="0.35"/>
+<text x="292" y="255" text-anchor="end" fill="#ecfdf5" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12" font-weight="700">Rootweaver PG19 (gpt-5-mini)</text>
+<rect x="304" y="242" width="379.3" height="20" rx="4" fill="#10b981"/>
+<text x="690.3" y="256" fill="#ecfdf5" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">92.51%</text>
+<text x="760" y="256" fill="#a7f3d0" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">7.9k tok · 92.40% micro</text>
+<text x="292" y="289" text-anchor="end" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12">Lychee V2 (gpt-4.1-mini)</text>
+<rect x="304" y="276" width="378.0" height="20" rx="4" fill="#475569"/>
+<text x="689.0" y="290" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="11.5">92.20%</text>
+<text x="760" y="290" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">4o-mini judge</text>
+<text x="292" y="323" text-anchor="end" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12">Hindsight (Gemini 3 Pro)</text>
+<rect x="304" y="310" width="374.7" height="20" rx="4" fill="#475569"/>
+<text x="685.7" y="324" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="11.5">91.40%</text>
+<text x="760" y="324" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">24k–44k tokens</text>
+<text x="292" y="357" text-anchor="end" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12">Hindsight OSS</text>
+<rect x="304" y="344" width="364.9" height="20" rx="4" fill="#475569"/>
+<text x="675.9" y="358" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="11.5">89.00%</text>
+<text x="760" y="358" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">published baseline</text>
+<text x="292" y="391" text-anchor="end" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12">Letta (MemFS)</text>
+<rect x="304" y="378" width="341.1" height="20" rx="4" fill="#475569"/>
+<text x="652.1" y="392" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="11.5">83.20%</text>
+<text x="760" y="392" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">filesystem-curated</text>
+<text x="292" y="425" text-anchor="end" fill="#cbd5e1" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12">Mem0 OSS</text>
+<rect x="304" y="412" width="229.6" height="20" rx="4" fill="#475569"/>
+<text x="540.6" y="426" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="11.5">56.00%</text>
+<text x="760" y="426" fill="#94a3b8" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">published baseline</text>
+<text x="28" y="468" fill="#64748b" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">Green rows: Rootweaver live PG19.0 (2 vCPU, 4 GiB RAM, 0 GPU at query time; gpt-4o-2024-08-06 judge). Gray rows: vendor-reported Dec 2026.</text>
+</svg>

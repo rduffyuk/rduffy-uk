@@ -1,0 +1,12 @@
+
+Evaluation results by task:
+	single-session-user: 0.9429 (70)
+	single-session-preference: 0.9333 (30)
+	single-session-assistant: 0.9821 (56)
+	multi-session: 0.8271 (133)
+	temporal-reasoning: 0.9098 (133)
+	knowledge-update: 0.9615 (78)
+
+Task-averaged Accuracy: 0.9261
+Overall Accuracy: 0.91
+Abstention Accuracy: 0.9 (30)
