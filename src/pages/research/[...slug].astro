@@ -27,12 +27,25 @@ const benchmarkUrl = isPg19 ? "/benchmarks/pg19-living-memory/" : isMini ? "/ben
 const breadcrumbLeaf = isPg19 ? " / PG19 Living Memory" : isMini ? " / MiniCPM5" : " / Strata";
 ---
 <BaseLayout title={title} description={post?.data.description ?? "Configured systems, inspectable evidence and reproducible measurements."} image={slugKey === "strata" ? "/benchmarks/strata/strata-workstation-hero-v2.png" : undefined} imageAlt={slugKey === "strata" ? "An engineer examining a local workstation with GPU, RAM and SSD" : undefined}>
+  {isPg19 && (
+    <Fragment slot="head">
+      <meta name="citation_title" content="Running a 92.6% LongMemEval_S Memory Engine Inside a Single PostgreSQL 19 Container" />
+      <meta name="citation_author" content="Duffy, Ryan G." />
+      <meta name="citation_author_orcid" content="0009-0009-6464-0617" />
+      <meta name="citation_author_institution" content="Rootweaver" />
+      <meta name="citation_publication_date" content="2026/12/27" />
+      <meta name="citation_technical_report_institution" content="Rootweaver" />
+      <meta name="citation_doi" content="10.5281/zenodo.25684421" />
+      <meta name="citation_pdf_url" content="https://zenodo.org/api/records/25684421/files/pg19-living-memory-longmemeval-s-report.pdf/content" />
+      <meta name="citation_language" content="en" />
+    </Fragment>
+  )}
   <article class="research-article">
     <nav aria-label="Breadcrumb"><a href="/research/">Research</a> / <a href="/research/benchmarking/">Benchmarking</a>{post && breadcrumbLeaf}</nav>
     <h1>{title}</h1>
     {post && Content ? <>
       <p class="lede">{post.data.description}</p>
-      <p class="meta">Ryan Duffy · {pubDateLabel} · research article</p>
+      <p class="meta">{isPg19 ? <><a href="https://orcid.org/0009-0009-6464-0617">Ryan G. Duffy</a> · {pubDateLabel} · research article · DOI: <a href="https://doi.org/10.5281/zenodo.25684421">10.5281/zenodo.25684421</a></> : <>Ryan Duffy · {pubDateLabel} · research article</>}</p>
       <aside class="reading-map"><strong>Two ways into the study</strong><p>{isPg19 ? <>This article explains the single-engine architecture and low-compute footprint. The <a href={benchmarkUrl}>benchmark report</a> contains the full tables, leaderboard standing, and downloadable sanitized proof bundle.</> : isMini ? <>This article explains the workflow verdict and failure modes. The <a href={benchmarkUrl}>benchmark report</a> contains the 42-episode results table, post-hoc diagnostic and downloadable data.</> : <>This article explains the mechanism. The <a href={benchmarkUrl}>benchmark report</a> contains measured results, methods and downloadable evidence.</>}</p></aside>
       <div class="research-prose prose prose-rd"><Content /></div>
     </> : <>

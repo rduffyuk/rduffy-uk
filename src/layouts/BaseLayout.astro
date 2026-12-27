@@ -39,6 +39,7 @@ const imageURL = image ? new URL(image, Astro.site).href : undefined;
       rel="stylesheet"
     />
     <title>{title} | rduffy.uk</title>
+    <slot name="head" />
     <script is:inline>
       (function() {
         var t = localStorage.getItem("rduffy-theme");
