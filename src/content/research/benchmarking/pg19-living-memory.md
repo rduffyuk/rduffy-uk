@@ -137,6 +137,26 @@ Plain-English guide to the benchmark, statistics, and PostgreSQL terms used on t
 - **Baseline ablation:** Turning off part of the system (here, running hybrid vector+BM25 search without the timeline ledger and graph walk) to measure how much the extra pieces actually help.
 - **`p50` / `p95` / `p99` latency:** Query response time percentiles — `p50` is the typical middle query (`269 ms`), `p95` means 95% of queries finished faster than `378 ms`, and `p99` captures the slowest 1% (`488 ms`).
 
+## Citation (Zenodo DOI)
+
+Archived as a permanent open-access technical report (PDF + proof bundle) on Zenodo:
+
+- **DOI:** [`10.5281/zenodo.25684421`](https://doi.org/10.5281/zenodo.25684421)
+- **Zenodo record:** [https://zenodo.org/records/25684421](https://zenodo.org/records/25684421)
+- **Author ORCID:** [`0009-0009-6464-0617`](https://orcid.org/0009-0009-6464-0617)
+
+```bibtex
+@techreport{duffy2026pg19livingmemory,
+  author      = {Duffy, Ryan G.},
+  title       = {Running a 92.6\% LongMemEval\_S Memory Engine Inside a Single PostgreSQL 19 Container},
+  institution = {Rootweaver},
+  year        = {2026},
+  month       = dec,
+  doi         = {10.5281/zenodo.25684421},
+  url         = {https://doi.org/10.5281/zenodo.25684421}
+}
+```
+
 ## References
 
 1. Wu, D., Wang, H., Yu, W., Zhang, Y., Chang, K.-W., & Yu, D. (ICLR 2025). *LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory*. [arXiv:2410.10813](https://arxiv.org/abs/2410.10813) · [GitHub (`xiaowu0162/LongMemEval`)](https://github.com/xiaowu0162/LongMemEval).
